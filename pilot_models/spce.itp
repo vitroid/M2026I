@@ -1,0 +1,23 @@
+; SPC/E water model (Berendsen et al., J. Phys. Chem. 91, 6269, 1987)
+[ defaults ]
+1               2               no              1.0     1.0
+
+[ atomtypes ]
+OWSPCE    15.9994   0.000    A      0.316557   0.650194
+HWSPCE    1.0080    0.000    A      0.0        0.0
+
+[ moleculetype ]
+SOL     2
+
+[ atoms ]
+1     OWSPCE 1      SOL     OW    1     -0.8476   15.9994
+2     HWSPCE 1      SOL     HW1   1      0.4238   1.0080
+3     HWSPCE 1      SOL     HW2   1      0.4238   1.0080
+
+[ settles ]
+1     1      0.10000  0.16330
+
+[ exclusions ]
+1  2  3
+2  1  3
+3  1  2

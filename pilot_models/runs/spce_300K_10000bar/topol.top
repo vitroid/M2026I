@@ -1,0 +1,7 @@
+#include "../../spce.itp"
+
+[ system ]
+spce_300K_10000bar
+
+[ molecules ]
+SOL  512

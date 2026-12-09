@@ -1,0 +1,7 @@
+#include "../../tip4p_2005.itp"
+
+[ system ]
+tip4p2005_300K_1bar
+
+[ molecules ]
+SOL  512

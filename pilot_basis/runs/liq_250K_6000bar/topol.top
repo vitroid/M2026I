@@ -1,0 +1,7 @@
+#include "../../tip4p_ice.itp"
+
+[ system ]
+TIP4P/Ice liq_250K_6000bar
+
+[ molecules ]
+SOL  512

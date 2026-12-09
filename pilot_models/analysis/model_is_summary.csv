@@ -1,0 +1,7 @@
+state,model,rho_g_cm3,IS_nHB_0.245,r_HO_IS_med_HB
+spce_250K_1bar,spce,1.0095,3.963,0.1762
+spce_300K_10000bar,spce,1.2539,4.034,0.1756
+spce_300K_1bar,spce,1.001,3.943,0.177
+tip4p2005_250K_1bar,tip4p2005,0.9994,3.982,0.1823
+tip4p2005_300K_10000bar,tip4p2005,1.2467,4.039,0.1827
+tip4p2005_300K_1bar,tip4p2005,0.997,3.965,0.1835

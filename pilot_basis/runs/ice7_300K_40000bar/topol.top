@@ -1,0 +1,7 @@
+#include "../../tip4p_ice.itp"
+
+[ system ]
+TIP4P/Ice ice7_300K_40000bar
+
+[ molecules ]
+SOL  1024

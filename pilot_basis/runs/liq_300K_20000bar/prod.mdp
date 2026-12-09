@@ -1,0 +1,36 @@
+integrator               = md
+dt                       = 0.002
+nsteps                   = 50000
+nstxout                  = 5000
+nstvout                  = 0
+nstfout                  = 0
+nstxout-compressed       = 0
+nstlog                   = 5000
+nstenergy                = 5000
+
+cutoff-scheme            = Verlet
+nstlist                  = 20
+coulombtype              = PME
+rcoulomb                 = 0.9
+fourierspacing           = 0.12
+pme-order                = 4
+ewald-rtol               = 1e-5
+
+vdwtype                  = Cut-off
+rvdw                     = 0.9
+DispCorr                 = EnerPres
+
+tcoupl                   = V-rescale
+tc-grps                  = System
+tau-t                    = 0.5
+ref-t                    = 300.0
+
+pcoupl                   = C-rescale
+pcoupltype               = isotropic
+tau-p                    = 2.0
+compressibility          = 2.0e-5
+ref-p                    = 20000.0
+
+gen-vel                  = no
+continuation             = no
+pbc                      = xyz

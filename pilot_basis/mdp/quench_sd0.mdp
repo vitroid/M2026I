@@ -1,0 +1,27 @@
+integrator               = sd
+dt                       = 0.0005
+nsteps                   = 4000
+nstxout                  = 0
+nstvout                  = 0
+nstxout-compressed       = 0
+nstlog                   = 4000
+nstenergy                = 4000
+
+cutoff-scheme            = Verlet
+nstlist                  = 10
+coulombtype              = PME
+rcoulomb                 = 0.9
+fourierspacing           = 0.12
+pme-order                = 4
+ewald-rtol               = 1e-5
+
+vdwtype                  = Cut-off
+rvdw                     = 0.9
+DispCorr                 = EnerPres
+
+tc-grps                  = System
+tau-t                    = 0.02
+ref-t                    = 0.0
+pcoupl                   = no
+gen-vel                  = no
+pbc                      = xyz

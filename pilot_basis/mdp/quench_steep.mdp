@@ -1,0 +1,17 @@
+integrator               = steep
+emtol                    = 1.0
+emstep                   = 0.002
+nsteps                   = 50000
+
+cutoff-scheme            = Verlet
+nstlist                  = 10
+coulombtype              = PME
+rcoulomb                 = 0.9
+fourierspacing           = 0.12
+pme-order                = 4
+ewald-rtol               = 1e-5
+
+vdwtype                  = Cut-off
+rvdw                     = 0.9
+DispCorr                 = EnerPres
+pbc                      = xyz

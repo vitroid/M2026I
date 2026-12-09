@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pkl.gz
+
+# Regenerable feature cache directories
+pipeline/datasets/
+pilot_models/datasets/
+
+# GROMACS heavy binaries & logs
+*.trr
+*.xtc
+*.tpr
+*.edr
+*.cpt
+*.log
+\#*#
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# macOS
+.DS_Store

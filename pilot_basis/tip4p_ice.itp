@@ -1,0 +1,48 @@
+; TIP4P/Ice water model (Abascal et al., J. Chem. Phys. 122, 234511, 2005)
+; Compatible with GROMACS 2025. Uses SETTLE by default; define -DFLEXIBLE for
+; stiff harmonic bonds (required for CG / L-BFGS energy minimization).
+
+[ defaults ]
+; nbfunc        comb-rule       gen-pairs       fudgeLJ fudgeQQ
+1               2               no              1.0     1.0
+
+[ atomtypes ]
+; name    mass      charge   ptype  sigma      epsilon
+IW        0.0       0.000    D      0.0        0.0
+OWT4      15.9994   0.000    A      0.31668    0.88211
+HW        1.0080    0.000    A      0.0        0.0
+
+[ moleculetype ]
+; name  nrexcl
+SOL     2
+
+[ atoms ]
+; nr  type   resnr  residu  atom  cgnr  charge    mass
+1     OWT4   1      SOL     OW    1      0.0000   15.9994
+2     HW     1      SOL     HW1   1      0.5897   1.0080
+3     HW     1      SOL     HW2   1      0.5897   1.0080
+4     IW     1      SOL     MW    1     -1.1794   0.0000
+
+#ifndef FLEXIBLE
+[ settles ]
+; OW  funct  doh      dhh
+1     1      0.09572  0.15139
+#else
+[ bonds ]
+; i  j  funct  length   force.c. (kJ/mol/nm^2)
+1    2  1      0.09572  500000.0
+1    3  1      0.09572  500000.0
+2    3  1      0.15139  500000.0
+#endif
+
+[ exclusions ]
+1  2  3  4
+2  1  3  4
+3  1  2  4
+4  1  2  3
+
+; Dummy site M positioned along HOH bisector at d_OM = 0.01577 nm
+; a = b = d_OM / (2 * d_OH * cos(52.26 deg)) = 0.13458
+[ virtual_sites3 ]
+; Dummy  from       funct  a        b
+4        1  2  3    1      0.13458  0.13458
