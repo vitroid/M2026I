@@ -1,6 +1,6 @@
 #!/opt/homebrew/opt/python@3.11/bin/python3.11
 """Generate publication-ready JCP-style figures (Figs. 1-5, vector PDF + 300-dpi PNG)
-for M2026G, following REVIEW.md / JCP figure guidelines:
+for M2026I, following REVIEW.md / JCP figure guidelines:
   - No overall figure titles (titles go in captions)
   - JCP print-scale fonts (8-10 pt at 7.0 in double-column width)
   - Consistent notation (r_OH, r_other, theta_OOH, epsilon_HB, bit/HB)

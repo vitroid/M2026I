@@ -1,6 +1,6 @@
-# M2026G — Inherent-Structure Hydrogen Bond Definition in Water
+# M2026I — Inherent-Structure Hydrogen Bond Definition in Water
 
-Repository: <https://github.com/vitroid/M2026G>
+Repository: <https://github.com/vitroid/M2026I>
 
 Supplementary code, force-field topologies, instantaneous/quenched configurations (`.gro`), analysis tables, figures, and manuscript files for:
 
@@ -10,10 +10,15 @@ Supplementary code, force-field topologies, instantaneous/quenched configuration
 ## Repository Structure
 
 ```text
-M2026G/
-├── paper/                          # Manuscript LaTeX source & compiled PDF
-│   ├── manuscript_ja.tex
-│   └── manuscript_ja.pdf
+M2026I/
+├── paper/                          # English & Japanese manuscripts, JCP figures, & PDFs
+│   ├── M2026I.tex, M2026I.pdf      # English AIP/JCP two-column reprint (ChemRxiv)
+│   ├── M2026I-preprint.tex, .pdf   # English single-column preprint
+│   ├── M2026I.docx                 # Word export for coauthor editing
+│   ├── manuscript_ja.tex, .pdf     # Japanese working draft
+│   ├── references.bib              # BibTeX references
+│   ├── make_jcp_figures.py         # Publication figure generator (Figs. 1-5)
+│   └── figures/                    # Vector PDF & 300-dpi PNG figures (fig1..fig5)
 ├── pilot_basis/                    # Part I: IS discretization & quench-path indeterminacy
 │   ├── tip4p_ice.itp               # TIP4P/Ice topology (SETTLE rigid)
 │   ├── mdp/                        # GROMACS MD and rigid quench MDP files
