@@ -283,13 +283,13 @@ def main() -> None:
         # Overlay analytical boundaries
         th_line = np.linspace(0, 65, 200)
         ax.axvline(0.2451, color="#1f77b4", ls="--", lw=2.0, label="P1: $r_{HO} = 0.245$ nm")
-        ax.plot(0.2899 - 0.00124 * th_line, th_line, color="#00ff88", ls="-", lw=2.2, label="P2: $r_{HO} = 0.290 - 0.00124\\theta$")
+        ax.plot(0.2899 - 0.00124 * th_line, th_line, color="#009E73", ls="-", lw=2.2, label="2-body linear: $r_{\\mathrm{OH}} = 0.290 - 0.00124\\theta$")
         # Chandler boundary mapped onto (r_HO, theta) via law of cosines (d_OH=0.09572, r_OO=0.35)
         d_oh = 0.09572
         th_ch = np.linspace(0, 30, 100)
         r_ho_ch = np.sqrt(0.35**2 + d_oh**2 - 2 * 0.35 * d_oh * np.cos(np.radians(th_ch)))
-        ax.plot(r_ho_ch, th_ch, color="yellow", ls=":", lw=2.2, label="Chandler ($r_{OO}<0.35, \\theta<30^\\circ$)")
-        ax.plot([0.15, r_ho_ch[-1]], [30.0, 30.0], color="yellow", ls=":", lw=2.2)
+        ax.plot(r_ho_ch, th_ch, color="#AA3377", ls=":", lw=2.3, label="Chandler ($r_{\\mathrm{OO}}<0.35, \\theta<30^\\circ$)")
+        ax.plot([0.15, r_ho_ch[-1]], [30.0, 30.0], color="#AA3377", ls=":", lw=2.3)
         ax.set_xlim(0.15, 0.32)
         ax.set_ylim(0, 65)
         ax.set_xlabel(r"Instantaneous $r_{\mathrm{HO}}$ (nm)")
@@ -311,11 +311,11 @@ def main() -> None:
         xc2 = 0.5 * (xb2[:-1] + xb2[1:])
         yc2 = 0.5 * (yb2[:-1] + yb2[1:])
         ax.contour(xc2, yc2, np.nan_to_num(prob2.T, nan=-1.0), levels=[0.5], colors=["black"], linewidths=1.8)
-        # Diagonal r_HO = r_other_O (bifurcated separatrix)
-        ax.plot([0.15, 0.33], [0.15, 0.33], "w--", lw=1.6, label="$r_{\\mathrm{HO}} = r_{\\mathrm{other\\,O}}$ (bifurcated ridge)")
-        # Universal linear competition boundary: r_HO = 0.89 * r_other_O + 0.018
+        # Diagonal r_OH = r_other (bifurcated separatrix)
+        ax.plot([0.15, 0.33], [0.15, 0.33], color="#222222", ls="--", lw=1.6, label="$r_{\\mathrm{OH}} = r_{\\mathrm{other}}$ (nearest-O boundary)")
+        # Universal linear competition boundary: r_OH = 0.89 * r_other + 0.018
         r_oth_line = np.linspace(0.15, 0.36, 200)
-        ax.plot(0.891 * r_oth_line + 0.0177, r_oth_line, color="#ff9900", lw=2.5, label="P2-MB: $r_{\\mathrm{HO}} = 0.89\\,r_{\\mathrm{other\\,O}} + 0.018$")
+        ax.plot(0.891 * r_oth_line + 0.0177, r_oth_line, color="#ff9900", lw=2.3, label="Linear fit: $r_{\\mathrm{OH}} = 0.891\\,r_{\\mathrm{other}} + 0.0177$")
         # Overlay IS-indeterminate points (steep != sd0)
         sub_sd = df[df["hb_IS_sd0_0245"] >= 0]
         flips = sub_sd[sub_sd["hb_IS_0245"] != sub_sd["hb_IS_sd0_0245"]]

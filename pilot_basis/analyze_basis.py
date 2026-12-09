@@ -419,9 +419,9 @@ def make_plots(results: dict[str, dict], out_dir: Path) -> None:
             bins=[np.linspace(0.15, 0.30, 61), np.linspace(0.18, 0.42, 73)],
             cmap="inferno", cmin=1, norm=matplotlib.colors.LogNorm(),
         )
-        ax.plot([0.15, 0.30], [0.15, 0.30], "w--", lw=1.0, alpha=0.8)
-        ax.axvline(0.245, color="cyan", ls=":", lw=1.0, alpha=0.8)
-        ax.axhline(0.245, color="cyan", ls=":", lw=1.0, alpha=0.8)
+        ax.plot([0.15, 0.30], [0.15, 0.30], color="#333333", ls="--", lw=1.2, alpha=0.85)
+        ax.axvline(0.245, color="#0072B2", ls=":", lw=1.1, alpha=0.85)
+        ax.axhline(0.245, color="#0072B2", ls=":", lw=1.1, alpha=0.85)
         ax.set_title(
             f"{k}\nρ={d['density_gcm3']:.2f}, bif(<0.27)={100*d['frac_bifurcated_r2_lt_027']:.1f}%, gap={100*d['frac_r1_gap_022_027']:.1f}%",
             fontsize=8.5,
@@ -434,7 +434,6 @@ def make_plots(results: dict[str, dict], out_dir: Path) -> None:
         ax.set_xlabel(r"$r_1$ (nearest acceptor O, nm)")
     for ax in axes[::ncols]:
         ax.set_ylabel(r"$r_2$ (2nd nearest acceptor O, nm)")
-    fig.suptitle("Inherent Structure Proton Bifurcation Map: $(r_1, r_2)$", fontsize=13, y=0.995)
     fig.tight_layout()
     fig.savefig(out_dir / "fig2_r1_r2_map.png", dpi=150)
     plt.close(fig)
