@@ -5,10 +5,19 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage{placeins}
 \usepackage[margin=24mm]{geometry}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{caption}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 
 \hypersetup{
   colorlinks=true,
@@ -211,7 +220,7 @@ Level 3 および Level 4 の非線形上限を評価する機械学習分類器
 表~\ref{tab:part1} に、TIP4P/Ice の液体水と結晶対照における固有構造の離散性指標を示す。
 また図~\ref{fig:part1} に、固有構造における分子間 $g_{\mathrm{OH}}(r)$、ペアエネルギー分布 $P(\Epair)$、および各プロトンの第 1・第 2 近接酸素距離 $(r_1, r_2)$ の 2 次元分布を示す。
 
-\begin{table}[tb]
+\begin{table}[htbp]
   \centering
   \caption{TIP4P/Ice 液体および結晶対照における固有構造の離散性指標とクエンチ経路一致率（各状態点 $N_{\mathrm{f}} = 10$ フレーム平均、$\pm$ はフレーム間標準偏差；経路一致率は $N_{\mathrm{f}} = 5$ フレーム平均）。$g_{\min}/g_{\max}$ は $g_{\mathrm{OH}}(r)$ の第 1 谷と第 1 ピークの比、$E_{\min}/E_{\max}$ は $P(\Epair)$ の谷とピークの比、$\mathrm{d}\nHB/\mathrm{d}r$ は $r_{\mathrm{cut}} = 0.23\text{--}0.26\text{ nm}$ の勾配を表す。}
   \label{tab:part1}
@@ -243,10 +252,10 @@ Level 3 および Level 4 の非線形上限を評価する機械学習分類器
   \par\raggedright\footnotesize{$^\dagger$Ice VII では相互貫入する別副格子の非結合酸素が $r_2 \approx 0.268\text{ nm}$ に規則的に位置するためであり、結合ピーク（$r_1 \approx 0.195\text{ nm}$）との間（$0.21\text{--}0.255\text{ nm}$）はほぼ完全に空である。}
 \end{table}
 
-\begin{figure}[tb]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{../pilot_basis/analysis/fig1_goh_epair.png}\\[2mm]
-  \includegraphics[width=0.86\linewidth]{../pilot_basis/analysis/fig2_r1_r2_map.png}
+  \includegraphics[width=0.92\linewidth]{../pilot_basis/analysis/fig1_goh_epair.png}\\[1.5mm]
+  \includegraphics[width=0.72\linewidth]{../pilot_basis/analysis/fig2_r1_r2_map.png}
   \caption{\textbf{高圧液体および結晶氷の固有構造における離散性と分岐分布（ドラフト仮図版）。}
   （上左）TIP4P/Ice 液体（300 K、1--20{,}000 bar）および結晶対照（Ice Ih、Ice VI、Ice VII）の固有構造における分子間動径分布関数 $g_{\mathrm{OH}}(r)$。挿入図は谷領域（$0.20\text{--}0.29\text{ nm}$）の拡大。
   （上右）同じ状態点における固有構造のペア相互作用エネルギー分布 $P(\Epair)$（$\rOO < 0.55\text{ nm}$）。
@@ -288,6 +297,7 @@ $300\text{ K}$・$1\text{ bar}$ において、両クエンチで共通して結
 なお、気液界面や低密度の蒸気・超臨界流体では、クエンチによって分子の凝集や界面プロトン配向の反転が起こり、瞬間配置に対応する局所極小構造自体が定義できない。
 したがって、固有構造を基準とする本枠組みの適用範囲は凝縮相（液体、過冷却水、高圧水、および結晶氷）に限定される。
 
+\FloatBarrier
 %======================================================================
 \section{第2部：特徴量階層・簡潔性評価と最接近酸素基準の導出}
 \label{sec:part2}
@@ -298,7 +308,7 @@ $300\text{ K}$・$1\text{ bar}$ において、両クエンチで共通して結
 表~\ref{tab:hierarchy} に、TIP4P/Ice の常圧（$300\text{ K}$・$1\text{ bar}$）および高圧（$300\text{ K}$・$10{,}000\text{ bar}$）における Level 1--4 の 5 分割フレーム交差検証の結果を示す。
 また、図~\ref{fig:boundaries}（左）に $(\rOH, \tOOH)$ 平面の事後確率分布 $P(y = 1 \mid \rOH, \tOOH)$ を、図~\ref{fig:hierarchy} に各階層の誤り率 $\errHB$ と条件付きエントロピー $H(y\mid\mathbf{x})$ の圧力依存性を示す。
 
-\begin{table}[tb]
+\begin{table}[htbp]
   \centering
   \caption{TIP4P/Ice（512 分子、$N_{\mathrm{f}} = 10$ フレーム、5 分割フレーム交差検証）における特徴量階層の比較。$d$ は入力変数数、$k$ はパラメータ数、$\errHB$ は真の結合 1 本あたりの誤り率、$H$ は条件付きエントロピー（$\mathrm{bit/HB}$）、$\mathrm{AIC}_{1\mathrm{f}}$ および $\mathrm{BIC}_{1\mathrm{f}}$ は 1 フレーム相当の情報量基準を表す。最下段に第 1 部のクエンチ経路不一致率を併記した。}
   \label{tab:hierarchy}
@@ -328,9 +338,9 @@ $300\text{ K}$・$1\text{ bar}$ において、両クエンチで共通して結
   \end{tabular}}
 \end{table}
 
-\begin{figure}[tb]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{../pipeline/network_and_boundaries/fig_decision_boundaries.png}
+  \includegraphics[width=0.90\linewidth]{../pipeline/network_and_boundaries/fig_decision_boundaries.png}
   \caption{\textbf{瞬間幾何座標における固有構造水素結合の事後確率分布と決定境界（ドラフト仮図版）。}
   TIP4P/Ice の $300\text{ K}$・$1\text{ bar}$（上）および $10{,}000\text{ bar}$（下）。色は経験的事後確率 $P(y = 1)$（濃青が 1、濃赤が 0）、黒実線は $P = 0.5$ の等高線を示す。
   （左）$(\rOH, \tOOH)$ 平面。黄点線は Luzar--Chandler 定義、青破線は $\rOH = 0.245\text{ nm}$、緑実線は 2 体線形境界 $\rOH = 0.290 - 0.00124\,\tOOH$ を表す。
@@ -338,9 +348,9 @@ $300\text{ K}$・$1\text{ bar}$ において、両クエンチで共通して結
   \label{fig:boundaries}
 \end{figure}
 
-\begin{figure}[tb]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{../pipeline/benchmarks/fig1_hierarchy_vs_pressure.png}
+  \includegraphics[width=0.95\linewidth]{../pipeline/benchmarks/fig1_hierarchy_vs_pressure.png}
   \caption{\textbf{特徴量階層ごとの分類誤り率および条件付きエントロピーの圧力依存性（ドラフト仮図版）。}
   TIP4P/Ice 液体（$300\text{ K}$、512 分子、5 分割フレーム交差検証）。
   （左）真の水素結合 1 本あたりの誤り率 $\errHB$。黒点線と網掛け領域は標準クエンチと過減衰クエンチの不一致率を示す。
@@ -393,6 +403,7 @@ $1\text{ bar}$ と $10{,}000\text{ bar}$ のいずれにおいても、結合領
 これは 3 パラメータを最適化した競合直線（$10.54\%$ および $18.86\%$）とほぼ同等であり、全 2 体 12 特徴量の機械学習上限をも下回る。
 なお、角度 $\tOOH$ を加えた 3 変数競合直線（$10.37\%$ および $18.67\%$）との差は $0.08\text{--}0.25$ ポイントにとどまり、固有構造の経路不確定性（$2.34\text{--}8.22\%$）に比べると十分に小さい。
 
+\FloatBarrier
 %======================================================================
 \section{第3部：広域普遍性と高次ネットワーク構造の再現性}
 \label{sec:part3}
@@ -403,7 +414,7 @@ $1\text{ bar}$ と $10{,}000\text{ bar}$ のいずれにおいても、結合領
 最接近酸素基準の普遍性を検証するため、1000 分子系の全 37 状態点（温度 $220\text{--}500\text{ K}$、圧力 $-1000\text{--}20{,}000\text{ bar}$、密度 $0.897\text{--}1.338\text{ g/cm}^3$、および TIP4P/Ice, TIP4P/2005, SPC/E, TIP3P の 4 水モデル）に対し、パラメータを一切変更せず各定義を適用した。
 総合成績を表~\ref{tab:37states} に、温度・圧力・密度・水モデルごとの詳細を図~\ref{fig:global37} に示す。
 
-\begin{table}[tb]
+\begin{table}[htbp]
   \centering
   \caption{広域 37 状態点テストセット（1000 分子系、4 水モデル、温度 $220\text{--}500\text{ K}$、圧力 $-1000\text{--}20{,}000\text{ bar}$）における各定義の平均性能。最下段は 37 状態点それぞれで 3 パラメータ競合モデルを個別に最適化した参照値。}
   \label{tab:37states}
@@ -429,9 +440,9 @@ $1\text{ bar}$ と $10{,}000\text{ bar}$ のいずれにおいても、結合領
   \end{tabular}}
 \end{table}
 
-\begin{figure}[tb]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{../server_prod/analysis/fig_global_37states.png}
+  \includegraphics[width=0.90\linewidth]{../server_prod/analysis/fig_global_37states.png}
   \caption{\textbf{全 37 状態点および 4 水モデルにわたる各水素結合定義の比較（ドラフト仮図版）。}
   すべて 1000 分子系・各 $N_{\mathrm{f}} = 3$ フレームの平均。
   （左上）TIP4P/Ice の温度依存性（$220\text{--}360\text{ K}$ は $1\text{ bar}$、$400\text{--}500\text{ K}$ は $500\text{ bar}$）。黒点線は標準クエンチと過減衰クエンチの不一致率。
@@ -466,7 +477,7 @@ SPC/E は共有結合長が $d_{\mathrm{OH}} = 0.1000\text{ nm}$ と TIP4P/Ice �
 
 表~\ref{tab:topology} および図~\ref{fig:topology} に、TIP4P/Ice（512 分子、$N_{\mathrm{f}} = 10$ フレーム）の 3 状態点における配位数分布 $P(n)$ と King 基準の環サイズ分布 $P(R)$ の比較結果を示す。
 
-\begin{table}[tb]
+\begin{table}[htbp]
   \centering
   \caption{TIP4P/Ice（512 分子、$N_{\mathrm{f}} = 10$ フレーム平均）における配位数分布および環サイズ分布の再現性。$P_3, P_4, P_5$ はそれぞれ 3, 4, 5 配位分子の割合、$R_6$ は全基本環（$R=3\text{--}8$）に占める 6 員環の割合、$\mathrm{TV}_{\mathrm{coord}}$ と $\mathrm{TV}_{\mathrm{ring}}$ は固有構造分布に対する全変動距離を示す。}
   \label{tab:topology}
@@ -499,9 +510,9 @@ SPC/E は共有結合長が $d_{\mathrm{OH}} = 0.1000\text{ nm}$ と TIP4P/Ice �
   \end{tabular}}
 \end{table}
 
-\begin{figure}[tb]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\linewidth]{../pipeline/network_and_boundaries/fig_network_topology.png}
+  \includegraphics[width=0.90\linewidth]{../pipeline/network_and_boundaries/fig_network_topology.png}
   \caption{\textbf{配位数分布および環サイズ分布の再現性比較（ドラフト仮図版）。}
   TIP4P/Ice の $300\text{ K}$・$1\text{ bar}$（上）および $10{,}000\text{ bar}$（下）における配位数分布 $P(n)$（左）と King 最短経路基準による環サイズ分布 $P(R)$（右）。黒棒が固有構造の真値、灰棒が Luzar--Chandler 定義、青棒が $\rOH < 0.245\text{ nm}$、緑棒が 2 体線形境界、橙棒が競合基準を表す（最終図版では最接近酸素基準へ統一予定）。}
   \label{fig:topology}
@@ -516,6 +527,7 @@ $300\text{ K}$・$10{,}000\text{ bar}$ における固有構造の真値は、$P
 これに対し、最接近酸素基準は定義の構造上 1 個のプロトンに対して高々 1 本の供与結合しか割り当てないため、分岐プロトンの二重計上が原理的に起こらない。
 そのため $300\text{ K}$・$10{,}000\text{ bar}$ で $P_5 = 16.54\%$、$R_6 = 22.78\%$ と真値に近い値を再現し、配位数分布の全変動距離 $\mathrm{TV}_{\mathrm{coord}}$ を Luzar--Chandler 定義の 1/2.4--1/4.0、環サイズ分布の全変動距離 $\mathrm{TV}_{\mathrm{ring}}$ を 1/3.4--1/5.5（$10{,}000\text{ bar}$ で $8.65\%$ から $1.56\%$）へ低減する。
 
+\FloatBarrier
 %======================================================================
 \section{おわりに}
 \label{sec:conclusion}
