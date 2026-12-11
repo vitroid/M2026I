@@ -29,7 +29,7 @@
 
 \begin{document}
 
-\title{Hydrogen-Bond Definitions in Water from Inherent Structures: High-Pressure Indeterminacy and the Nearest-Oxygen Criterion}
+\title{Benchmarking Hydrogen-Bond Definitions in Liquid Water against Inherent Structures: The Topological Definition Performs Best}
 
 \author{Masakazu Matsumoto}
 \email{vitroid@gmail.com}
@@ -38,14 +38,20 @@
 \date{\today}
 
 \begin{abstract}
-Hydrogen-bond network analysis is a standard tool in molecular dynamics simulations of water, yet common geometric definitions rely on empirical distance and angle cutoffs.
-When the bonding state in the inherent structure, which is the local potential-energy minimum obtained by quenching an instantaneous configuration, is taken as an objective reference, a finite-temperature hydrogen-bond definition becomes a classifier that predicts inherent-structure bonds from instantaneous coordinates.
-We performed molecular dynamics simulations and rigid-body quenches across four rigid water models and three crystalline ice phases to examine both the discreteness of inherent-structure bonds at high pressure and the accuracy of instantaneous criteria.
-At high pressure in liquid water, the loss of inherent-structure discreteness does not arise from high pressure alone, because high-pressure crystals (ice VI at 10\,000 bar and ice VII at 40\,000 bar) discretize cleanly upon quenching.
-Instead, high density combined with structural disorder increases the fraction of bifurcated protons whose nearest and second-nearest acceptor oxygens are at nearly equal distances.
-Because such protons lie near basin boundaries, different rigid-body minimization paths assign different acceptor oxygens, which creates an intrinsic indeterminacy in the inherent-structure reference itself.
-From a systematic hierarchy of two-body and many-body features evaluated with information criteria, we derive a simple one-parameter rule, the nearest-oxygen criterion: a hydrogen atom donates a hydrogen bond to the single nearest intermolecular oxygen atom if the intermolecular O--H distance is shorter than 0.27 nm.
-Across 37 liquid state points spanning 220 to 500 K, $-1000$ to 20\,000 bar, and four water models, the nearest-oxygen criterion yields lower classification errors than the standard distance-and-angle definition at every state point (mean error 18.26\% versus 21.38\%; mean absolute bias 1.71\% versus 9.20\%) and reproduces inherent-structure coordination and ring-size distributions with much higher accuracy.
+Many definitions of the hydrogen bond (HB) coexist in molecular dynamics simulations of water, and each definition uses its own distance and angle rules.
+The bonding state in the inherent structure (IS), which is the local potential-energy minimum obtained by quenching an instantaneous configuration, gives an objective reference.
+With this reference, an HB definition becomes a classifier that predicts the IS bonds from instantaneous coordinates, and its error can be measured for each bond.
+We used this reference to compare existing and modified definitions at 37 liquid state points that span 220 to 500 K, $-1000$ to 20\,000 bar, and four rigid water models.
+We also quenched three crystalline ice phases.
+At high pressure, the IS reference of liquid water becomes uncertain, because different minimization paths assign different acceptor oxygen atoms to protons that lie at nearly equal distances from two oxygen atoms.
+This uncertainty belongs to the reference and not to the definitions.
+Among the definitions that we tested, the topological definition performed best.
+In this definition, a hydrogen atom donates an HB to its nearest intermolecular oxygen atom, provided that the O--H distance is the shortest O--H distance between the two molecules.
+The definition has no adjustable parameter.
+Its mean classification error over the 37 states is 18.1\%, whereas the error of the standard distance-and-angle definition is 21.4\%, and its mean absolute bias in the number of HBs is 0.8\% against 9.2\%.
+It also reproduces the coordination-number and ring-size distributions of the IS more closely than the standard definition does.
+Additional distance caps and angle conditions do not improve it appreciably.
+In ice VII, however, the standard definition has the smaller error (2.8\% against 6.5\%).
 \end{abstract}
 
 \maketitle
@@ -62,8 +68,11 @@ Extracting an HB network from a molecular dynamics (MD) trajectory therefore req
 
 One of the most widely used rules is the geometric definition introduced by Luzar and Chandler~\cite{Luzar1996}.
 In this definition, a hydrogen bond exists when the oxygen--oxygen distance satisfies $\rOO < 0.35\text{ nm}$ and the angle between the donor covalent $\mathrm{O_d\text{--}H}$ vector and the $\mathrm{O_d\text{--}O_a}$ vector satisfies $\tOOH < 30^\circ$.
-Many alternative criteria based on the intermolecular O--H distance $\rOH$, the oxygen--oxygen distance, the pair interaction energy $\Epair$, or electronic topology have also been proposed~\cite{Kumar2007}.
-Because thermal fluctuations in liquid water smear the boundary between bonded and non-bonded configurations, the choice of variables and cutoffs in these definitions retains an element of arbitrariness.
+Many alternative criteria based on the intermolecular O--H distance $\rOH$, the oxygen--oxygen distance, the pair interaction energy $\Epair$, or electronic structure have also been proposed~\cite{Kumar2007}.
+A separate family of topological definitions assigns each proton to its nearest oxygen atom or to a small number of near neighbors~\cite{Smith2005,Hammerich2008,Henchman2010}.
+Henchman and Irudayam~\cite{Henchman2010} stated the nearest-oxygen idea in its strictest form: a hydrogen atom donates an HB to its nearest oxygen atom of another molecule, as long as the O--H distance is the shortest O--H distance between the two molecules.
+They argued that this rule follows the local minima of the potential energy, and they supported it by quenching: among five definitions, the bond populations changed least upon quenching.
+Because thermal fluctuations in liquid water smear the boundary between bonded and non-bonded configurations, the choice among these definitions has so far depended on argument and on qualitative tests.
 
 To remove this arbitrariness, Matsumoto~\cite{Matsumoto2007} adopted the inherent-structure (IS) concept of Stillinger and Weber~\cite{Stillinger1982}.
 An inherent structure is the local minimum on the potential-energy surface reached by minimizing (quenching) the potential energy from an instantaneous configuration.
@@ -72,27 +81,32 @@ The bonding state in the IS is therefore nearly insensitive to the exact cutoff 
 Within this framework, a finite-temperature HB definition is an approximate classifier that predicts the IS bonding state directly from instantaneous coordinates without performing a quench.
 Matsumoto~\cite{Matsumoto2007} further showed that in ambient liquid water, a single condition on $\rOH$ achieves an accuracy equal to or higher than that of the two-variable Luzar--Chandler definition.
 
-Extending this IS framework to high-density liquid water and across diverse water models raises three unresolved questions.
+That study measured the error of each definition bond by bond against the IS, but only for ambient liquid water.
+In this study, we apply the same per-bond measurement to a wider set of definitions, including the topological ones, at high pressure, at high temperature, and for several water models.
+Our aim is not to invent a new definition.
+Our aim is to select, from many existing and modified definitions, the best one by an unbiased reference.
+This selection raises three questions.
+
 First, does the discreteness of IS hydrogen bonds persist in high-pressure liquid water?
 At high pressure, non-bonded molecules enter the first coordination shell and may fill the valley between bonded and non-bonded states even after quenching.
 Furthermore, if two deterministic minimization paths starting from the same instantaneous configuration relax into different local minima, the IS label itself becomes indeterminate.
-This intrinsic indeterminacy of the IS reference must be separated clearly from the error made by an instantaneous classifier.
+This indeterminacy of the IS reference must be separated clearly from the error made by an instantaneous classifier.
 
 Second, what is the accuracy ceiling achievable from two-body information alone, and how much do many-body environment features improve upon it?
 The relative geometry of two rigid water molecules is specified by nine interatomic distances (six independent degrees of freedom).
 Comparing machine-learning classifiers trained on all two-body features against simple one-variable and two-variable boundaries establishes the two-body limit.
 Evaluating probabilistic boundary models with the Akaike information criterion (AIC)~\cite{Akaike1974}, the Bayesian information criterion (BIC)~\cite{Schwarz1978}, and conditional entropy also provides a quantitative way to balance accuracy against simplicity.
 
-Third, does a simple and practical definition exist that transfers reliably across wide temperature and pressure ranges and across different water models?
+Third, which simple definition transfers best across wide temperature and pressure ranges and across different water models?
 An over-parameterized boundary fitted to ambient conditions can degrade when compression or a different covalent O--H bond length shifts the intermolecular distance distribution.
 Moreover, an effective HB definition must reproduce not only individual bond labels, but also higher-order network properties such as coordination-number distributions and ring-size distributions without systematic bias.
 
 In this study, we address these three questions systematically.
 Section~\ref{sec:methods} describes the MD simulations, rigid-body quench protocols, directed-pair feature hierarchy, and evaluation metrics.
 Section~\ref{sec:part1} tests the validity of the IS basis at high pressure by contrasting compressed liquid water against high-pressure crystalline ices (ice VI and ice VII) and quantifies quench-path indeterminacy.
-Section~\ref{sec:part2} evaluates the hierarchy of two-body and many-body features using information criteria and introduces a simple practical criterion.
-Section~\ref{sec:part3} tests transferability across wide temperature and pressure ranges and four water models, and evaluates coordination and ring-size distributions.
-Section~\ref{sec:conclusion} discusses the physical implications, limitations, and scope of the proposed criterion.
+Section~\ref{sec:part2} evaluates the hierarchy of two-body and many-body features using information criteria and shows that competition among acceptor oxygen atoms carries the decisive information.
+Section~\ref{sec:part3} compares the topological definitions with the standard definition across wide temperature and pressure ranges, four water models, and three crystalline phases, and evaluates coordination and ring-size distributions.
+Section~\ref{sec:conclusion} discusses the limitations and the scope of the result.
 
 %======================================================================
 \section{Methods}
@@ -112,7 +126,9 @@ Lennard-Jones interactions were truncated at $0.9\text{ nm}$ with analytic long-
 Neighbor lists were updated using the Verlet cutoff scheme with an energy-drift tolerance of $0.005\text{ kJ mol}^{-1}\text{ ps}^{-1}$.
 Molecular rigidity was maintained analytically with the SETTLE algorithm, and the equations of motion were integrated with a time step of $\Delta t = 2\text{ fs}$.
 Temperature was controlled with the velocity-rescaling (V-rescale) thermostat ($\tau_T = 0.5\text{ ps}$) and pressure with the stochastic cell-rescaling (C-rescale) barostat ($\tau_P = 2.0\text{ ps}$).
-The isothermal compressibility was set to $4.5 \times 10^{-5}\text{ bar}^{-1}$ for liquids below $15\,000\text{ bar}$, $2.0 \times 10^{-5}\text{ bar}^{-1}$ for liquids at $15\,000\text{ bar}$ and above, and $1.0\text{--}1.5 \times 10^{-5}\text{ bar}^{-1}$ for crystalline ices.
+The isothermal compressibility was set to $4.5 \times 10^{-5}\text{ bar}^{-1}$ for liquids below $15\,000\text{ bar}$ and $2.0 \times 10^{-5}\text{ bar}^{-1}$ for liquids at $15\,000\text{ bar}$ and above.
+For crystalline ices, we used $1.5 \times 10^{-5}\text{ bar}^{-1}$ with semi-isotropic coupling for ice Ih and ice VI, and $2.0 \times 10^{-5}\text{ bar}^{-1}$ with isotropic coupling for ice VII.
+We generated the initial velocities with random seeds that were not recorded, so a rerun reproduces the results statistically but not bit by bit.
 
 We prepared two simulation sets with distinct purposes.
 The first set, used in Secs.~\ref{sec:part1} and~\ref{sec:part2}, consisted of 512-molecule liquid boxes and crystalline controls.
@@ -138,6 +154,20 @@ Second, an overdamped-dynamics quench followed a physically distinct descent pat
 In GROMACS, conjugate-gradient minimization cannot be combined with SETTLE constraints.
 In a preliminary test where SETTLE was replaced by stiff harmonic bonds ($k_{\mathrm{bond}} = 5 \times 10^5\text{ kJ mol}^{-1}\text{ nm}^{-2}$), strong intermolecular electrostatic forces stretched the intramolecular O--H bond from $0.09572\text{ nm}$ to $0.09853\text{ nm}$ (about 3\%), which altered the rigid-water potential energy surface.
 We therefore used only the three SETTLE-constrained rigid-body protocols described above.
+
+\subsection{Topological definitions evaluated in this study}
+
+We evaluated each of the following definitions on every directed candidate $(i, h \to j)$, with the label of the IS reference defined below.
+\begin{itemize}
+  \item \textbf{Luzar--Chandler (LC):} $\rOO < 0.35\text{ nm}$ and $\tOOH < 30^\circ$~\cite{Luzar1996}.
+  \item \textbf{Nearest oxygen (NO):} oxygen $j$ is the nearest intermolecular oxygen atom to proton $(i, h)$.
+  \item \textbf{Nearest oxygen with cap (NO27):} NO, and in addition $\rOH < 0.27\text{ nm}$.
+  \item \textbf{Henchman--Irudayam (HI):} NO, and in addition $\rOH$ is the shortest of the four O--H distances between molecules $i$ and $j$~\cite{Henchman2010}. This condition allows at most one HB for each pair of molecules.
+  \item \textbf{HI with cap (HI27):} HI, and in addition $\rOH < 0.27\text{ nm}$.
+  \item \textbf{Smith (SM):} NO, and in addition $\theta_{\mathrm{HOO}} \le 30^\circ$, following the combination of nearest oxygen and angle described by Henchman and Irudayam for Smith et al.~\cite{Smith2005}.
+\end{itemize}
+We did not tune any parameter of these definitions on the benchmark.
+The cap of $0.27\text{ nm}$ was chosen during the early part of this study from the first valley of $g_{\mathrm{OH}}(r)$ at $300\text{ K}$ and $1\text{ bar}$, and it was later compared with $0.26$ and $0.28\text{ nm}$ on the 37 states.
 
 \subsection{Directed-pair formulation and feature hierarchy}
 
@@ -176,11 +206,14 @@ Because changing the candidate pre-selection cutoff $\rOO < 0.50\text{ nm}$ alte
 where $\errHB$ is the total classification error per true HB and $B_{\mathrm{HB}}$ is the relative bias in the mean number of HBs per molecule ($B_{\mathrm{HB}} > 0$ indicates overcounting and $B_{\mathrm{HB}} < 0$ indicates undercounting).
 
 For probabilistic models that output a predicted bonding probability $\hat{p}_m = P(y_m = 1 \mid \mathbf{x}_m)$ for each candidate $m$, we compute the cross-validated negative log-likelihood $L$ and the conditional entropy per true HB, $H(y\mid\mathbf{x})$:
-\begin{align}
-  L &= -\sum_{m} \Bigl[ y_m \ln \hat{p}_m + (1 - y_m)\ln(1 - \hat{p}_m) \Bigr], \nonumber \\
-  H(y\mid\mathbf{x}) &= \frac{L}{N_{\mathrm{HB}} \ln 2} \quad [\mathrm{bit/HB}].
+\begin{equation}
+  L = -\sum_{m} \left[ y_m \ln \hat{p}_m + (1 - y_m)\ln(1 - \hat{p}_m) \right],
+  \label{eq:nll}
+\end{equation}
+\begin{equation}
+  H(y\mid\mathbf{x}) = \frac{L}{N_{\mathrm{HB}} \ln 2} \quad [\mathrm{bit/HB}].
   \label{eq:entropy}
-\end{align}
+\end{equation}
 Because distant non-bonded candidates ($y_m = 0$) have $\hat{p}_m \approx 0$, their contribution to $L$ vanishes, and $H(y\mid\mathbf{x})$ is likewise independent of the pre-selection cutoff.
 
 To evaluate the trade-off between fit quality and the number of model parameters $k$, we compute the Akaike and Bayesian information criteria, $\mathrm{AIC} = 2L + 2k$ and $\mathrm{BIC} = 2L + k\ln N_{\mathrm{HB}}$.
@@ -191,7 +224,8 @@ To control for this sample-size dependence, we report single-frame normalized va
   \mathrm{BIC}_{1\mathrm{f}} = 2\frac{L}{N_{\mathrm{f}}} + k \ln\!\left(\frac{N_{\mathrm{HB}}}{N_{\mathrm{f}}}\right),
   \label{eq:aic}
 \end{equation}
-and interpret model parsimony jointly with the intrinsic IS indeterminacy from Sec.~\ref{sec:part1} and zero-shot transferability across $(T, P)$ and water models.
+and interpret model parsimony jointly with the quench-path disagreement from Sec.~\ref{sec:part1} and zero-shot transferability across $(T, P)$ and water models.
+The normalization by $N_{\mathrm{f}}$ is a choice, and the pooled criteria can rank models differently, so we use these criteria as a guide and base our conclusions on the cross-validated errors.
 
 Finally, to assess higher-order network topology, we constructed the undirected HB graph from each definition and computed the molecular coordination-number distribution $P(n)$ and the shortest-path ring-size distribution $P(R)$ for $R = 3\text{--}8$ using King's criterion~\cite{King1967}.
 In King's criterion, for every pair of neighbors $(u, w)$ of a node $v$, we find the shortest path connecting $u$ and $w$ without passing through $v$, close the cycle through $v$, and count all unique primitive rings.
@@ -275,12 +309,16 @@ In contrast, pairs whose IS labels flip between standard and overdamped quenches
 Stratifying by $|\roth - \rOH|$ confirms that protons in bifurcated configurations ($|\roth - \rOH| \le 0.02\text{ nm}$) experience path-flip rates of $7.7\text{--}12.6\%$, which is 11 to 26 times higher than the rate for well-separated protons ($|\roth - \rOH| > 0.10\text{ nm}$, where flip rates are $0.3\text{--}1.5\%$).
 
 Physically, a proton located nearly equidistant from two competing oxygen atoms sits close to a saddle ridge separating two IS basins, so small differences in the descent path tip the bond toward one acceptor or the other.
-Because high pressure and high temperature increase the population of bifurcated protons, the IS label itself becomes intrinsically indeterminate for a growing fraction of pairs.
-No instantaneous geometric definition can deterministically predict an indeterminate IS outcome, so the increase in total classification error at high pressure or high temperature should not be attributed solely to flaws in instantaneous HB definitions.
+Among the protons whose IS bonding differs between the two quench paths, $79\%$ at $1\text{ bar}$, $93\%$ at $6000\text{ bar}$, and $92\%$ at $10\,000\text{ bar}$ switch to a different acceptor oxygen, and the remaining protons switch between a bonded and a dangling state.
+This ratio supports the bifurcation mechanism.
+Because high pressure and high temperature increase the population of bifurcated protons, the IS label depends on the minimization algorithm for a growing fraction of pairs.
+The disagreement between two algorithms is not a strict lower bound for the error of a definition, because a third algorithm may disagree with both.
+It shows, however, that the IS label itself has a spread that grows with pressure and temperature.
+An instantaneous geometric definition cannot predict a label that depends on the algorithm, so the increase in classification error at high pressure or high temperature should not be attributed only to flaws of the definitions.
 By the same token, in low-density vapor, supercritical fluids, or gas--liquid interfaces, energy minimization causes macroscopic clustering or reorientation of dangling surface hydrogens and no longer preserves the local instantaneous neighborhood; the IS reference framework therefore applies strictly to condensed liquid and crystalline phases.
 
 %======================================================================
-\section{Feature Hierarchy, Parsimony, and the Nearest-Oxygen Criterion}
+\section{Feature Hierarchy and Acceptor Competition}
 \label{sec:part2}
 %======================================================================
 
@@ -307,7 +345,7 @@ Figure~\ref{fig:boundaries} maps the empirical posterior bonding probability $P(
     Level 2: $(\rOH,\tOOH)$ quadratic              & 2 & 6 & 11.46 & 0.594 & 850.8 / 880.4 & 19.45 & 0.905 & 1307.4 / 1337.0 \\
     Level 3: all 2-body (12 features, GBDT)        & 12 & --- & \textbf{11.24} & 0.567 & --- & \textbf{19.33} & 0.883 & --- \\
     \midrule
-    Nearest-oxygen ($\rOH < 0.27\text{ nm}$)       & 1+comp. & \textbf{1} & \textbf{10.45} & --- & --- & \textbf{18.92} & --- & --- \\
+    NO27 (nearest oxygen, $\rOH < 0.27\text{ nm}$) & 1+comp. & \textbf{1} & \textbf{10.45} & --- & --- & \textbf{18.92} & --- & --- \\
     Competition linear: $(\rOH,\dcomp)$            & 2 & 3 & 10.54 & 0.555 & \textbf{789.1 / 803.9} & 18.86 & 0.887 & \textbf{1276.9 / 1291.7} \\
     Competition 3-var linear: $(\rOH,\tOOH,\dcomp)$& 3 & 4 & 10.37 & 0.528 & 753.0 / 772.7 & 18.67 & 0.860 & 1239.2 / 1259.0 \\
     Level 4: all 2-body + many-body (28, GBDT)     & 28 & --- & 9.75 & 0.480 & --- & 17.82 & 0.789 & --- \\
@@ -331,7 +369,7 @@ Figure~\ref{fig:boundaries} maps the empirical posterior bonding probability $P(
   \centering
   \includegraphics[width=0.95\linewidth]{figures/fig3.pdf}
   \caption{Pressure dependence of classification performance across feature Levels 1--4 for TIP4P/Ice liquid at $300\text{ K}$ (512 molecules, five-fold frame cross-validation).
-  (a) Total error per true HB $\errHB$ compared with the IS quench-path disagreement floor (black dotted line with gray shading).
+  (a) Total error per true HB $\errHB$ compared with the IS quench-path disagreement (black dotted line with gray shading).
   (b) Cross-validated conditional entropy $H(y\mid\mathbf{x})$ in $\mathrm{bit/HB}$.}
   \label{fig:hierarchy}
 \end{figure*}
@@ -345,12 +383,12 @@ Second, two-body information saturates with a single straight line.
 Fitting a linear boundary in $(\rOH, \tOOH)$ ($\rOH < 0.290 - 0.00124\,\tOOH$ at $300\text{ K}$ and $1\text{ bar}$, $k = 3$) lowers $\mathrm{AIC}_{1\mathrm{f}}$ by $113.2$ relative to $\rOH$ alone and reduces $\errHB$ to $11.48\%$ ($19.48\%$ at $10\,000\text{ bar}$).
 Extending the boundary to a quadratic curve ($k = 6$) changes $\errHB$ by only $0.02\text{--}0.03$ percentage points, and both $\mathrm{AIC}_{1\mathrm{f}}$ and $\mathrm{BIC}_{1\mathrm{f}}$ reject the quadratic model ($847.3$ versus $850.8$ in $\mathrm{AIC}_{1\mathrm{f}}$; $862.1$ versus $880.4$ in $\mathrm{BIC}_{1\mathrm{f}}$).
 Even a nonlinear gradient-boosted decision tree given all 12 two-body features (Level 3, including all nine interatomic distances and exact $\Epair$) reaches only $11.24\%$ at $1\text{ bar}$ and $19.33\%$ at $10\,000\text{ bar}$, which differs from the two-body straight line by $0.15\text{--}0.24$ percentage points.
-Compared with the IS path-indeterminacy floor ($2.34\text{--}8.22\%$), complex two-body curves offer negligible benefit over a linear boundary.
+Compared with the IS quench-path disagreement ($2.34\text{--}8.22\%$), complex two-body curves offer negligible benefit over a linear boundary.
 
 Third, all two-body criteria suffer from pressure-dependent threshold shifts.
 As shown in Fig.~\ref{fig:boundaries}(c), compression pushes non-bonded pairs leftward in $\rOH$, shifting the optimal single-variable cutoff inward from $0.244\text{ nm}$ at $1\text{ bar}$ to $0.231\text{ nm}$ at $10\,000\text{ bar}$ and $0.229\text{ nm}$ at $20\,000\text{ bar}$.
 
-\subsection{Breaking the two-body ceiling and deriving the nearest-oxygen criterion}
+\subsection{Acceptor competition beyond the two-body ceiling}
 
 Replacing the angle $\tOOH$ in the two-variable linear model with the competition distance difference $\dcomp = \roth - \rOH$ produces a marked improvement (Table~\ref{tab:hierarchy}).
 With only two variables ($k = 3$), the linear competition model achieves $\errHB = 10.54\%$ at $1\text{ bar}$ ($\mathrm{AIC}_{1\mathrm{f}} = 789.1$, a further decrease of $58.2$ below the two-body line) and $18.86\%$ at $10\,000\text{ bar}$.
@@ -360,31 +398,35 @@ Figures~\ref{fig:boundaries}(b) and~\ref{fig:boundaries}(d) explain this result 
 In the $(\rOH, \roth)$ plane, the bonded region ($P \approx 1$) sits cleanly above the diagonal $\rOH = \roth$, while the non-bonded region ($P \approx 0$) sits below it at both $1\text{ bar}$ and $10\,000\text{ bar}$.
 The fitted linear competition boundary ($\rOH = 0.891\,\roth + 0.0177\text{ nm}$) closely tracks the diagonal $\rOH = \roth$, and the quench-path-dependent IS pairs cluster directly along this diagonal.
 
-The inequality $\rOH < \roth$ states simply that oxygen $j$ is the nearest intermolecular oxygen to proton $(i, h)$.
+The inequality $\rOH < \roth$ states that oxygen $j$ is the nearest intermolecular oxygen atom to proton $(i, h)$.
 In condensed water, electrostatic interactions drive nearly every proton to donate an HB to some acceptor, so the decisive question is not whether an isolated pair falls inside a fixed geometric box, but which competing oxygen atom is closest to the proton.
-Removing all fitted slopes and retaining only a single upper distance cutoff of $0.27\text{ nm}$ (corresponding to the outer edge of the first valley in $g_{\mathrm{OH}}(r)$) yields the \textbf{nearest-oxygen criterion}:
-\begin{quote}
-A hydrogen atom of a water molecule donates a hydrogen bond to the oxygen atom of another water molecule if and only if two conditions are both satisfied: (1) that oxygen atom is the closest intermolecular oxygen atom to the hydrogen atom among all other water molecules, and (2) the intermolecular distance $\rOH$ is shorter than $0.27\text{ nm}$.
-\end{quote}
-The first condition assigns at most one acceptor oxygen to each proton, and the second condition prevents broken protons in hot low-density liquids or across voids from being linked to distant molecules.
+This is the idea behind the topological definitions mentioned in Sec.~\ref{sec:intro}~\cite{Smith2005,Hammerich2008,Henchman2010}, and the present data give it a quantitative basis: the information that improves the classification beyond the two-body ceiling is the competition between acceptors.
 
-As listed in Table~\ref{tab:hierarchy} and plotted in Fig.~\ref{fig:hierarchy}(a), this single-parameter, angle-free criterion yields $\errHB = 10.45 \pm 2.16\%$ at $300\text{ K}$ and $1\text{ bar}$ (a paired per-frame reduction of $2.87 \pm 0.30\%$ relative to Luzar--Chandler; standard error over $N_{\mathrm{f}} = 10$ frames) and $18.92 \pm 1.45\%$ at $10\,000\text{ bar}$ (paired reduction $2.48 \pm 0.24\%$).
-Its accuracy matches the three-parameter fitted competition line ($10.54\%$ and $18.86\%$) and surpasses the 12-feature two-body machine-learning ceiling.
-Adding $\tOOH$ to form a three-variable competition model reduces $\errHB$ by only $0.08\text{--}0.25$ percentage points, which is small compared with the intrinsic IS indeterminacy ($2.34\text{--}8.22\%$).
+To test this idea in its simplest form, we removed all fitted slopes and kept a single upper distance cutoff of $0.27\text{ nm}$, which lies at the outer edge of the first valley of $g_{\mathrm{OH}}(r)$.
+The resulting rule is the NO27 definition of Sec.~\ref{sec:methods}:
+\begin{quote}
+A hydrogen atom of a water molecule donates a hydrogen bond to the oxygen atom of another water molecule if and only if two conditions are both satisfied: (1) that oxygen atom is the closest intermolecular oxygen atom to the hydrogen atom, and (2) the intermolecular distance $\rOH$ is shorter than $0.27\text{ nm}$.
+\end{quote}
+The first condition assigns at most one acceptor oxygen to each proton, and the second condition prevents broken protons in hot low-density liquids from being linked to distant molecules.
+The definition of Henchman and Irudayam~\cite{Henchman2010} replaces the second condition with the condition that $\rOH$ is the shortest O--H distance between the two molecules; we compare the two in Sec.~\ref{sec:part3}.
+
+As listed in Table~\ref{tab:hierarchy} and plotted in Fig.~\ref{fig:hierarchy}(a), this single-parameter, angle-free definition yields $\errHB = 10.45 \pm 2.16\%$ at $300\text{ K}$ and $1\text{ bar}$ (a paired per-frame reduction of $2.87 \pm 0.30\%$ relative to Luzar--Chandler; standard error over $N_{\mathrm{f}} = 10$ frames) and $18.92 \pm 1.45\%$ at $10\,000\text{ bar}$ (paired reduction $2.48 \pm 0.24\%$).
+Its error matches that of the three-parameter fitted competition line ($10.54\%$ and $18.86\%$) and surpasses the 12-feature two-body machine-learning ceiling.
+Adding $\tOOH$ to form a three-variable competition model reduces $\errHB$ by only $0.08\text{--}0.25$ percentage points, which is small compared with the IS quench-path disagreement ($2.34\text{--}8.22\%$).
 
 %======================================================================
 \section{Universality and Network Topology Fidelity}
 \label{sec:part3}
 %======================================================================
 
-\subsection{Transferability across 37 state points and four water models}
+\subsection{Performance across 37 state points and four water models}
 
-We evaluated the nearest-oxygen criterion without any parameter adjustment across the 37-state 1000-molecule test set spanning $220\text{--}500\text{ K}$, $-1000\text{--}20\,000\text{ bar}$ ($\rho = 0.897\text{--}1.338\text{ g/cm}^3$), and four water models (TIP4P/Ice, TIP4P/2005, SPC/E, and TIP3P).
+We evaluated the definitions of Sec.~\ref{sec:methods} without any parameter adjustment across the 37-state 1000-molecule test set spanning $220\text{--}500\text{ K}$, $-1000\text{--}20\,000\text{ bar}$ ($\rho = 0.897\text{--}1.338\text{ g/cm}^3$), and four water models (TIP4P/Ice, TIP4P/2005, SPC/E, and TIP3P).
 Table~\ref{tab:37states} summarizes the global averages and Fig.~\ref{fig:global37} shows the breakdown by temperature, pressure, density, and water model.
 
 \begin{table*}[tb]
   \centering
-  \caption{Summary of zero-shot performance across all 37 liquid state points (1000-molecule systems, $220\text{--}500\text{ K}$, $-1000\text{--}20\,000\text{ bar}$, four water models: TIP4P/Ice, TIP4P/2005, SPC/E, and TIP3P). The bottom row shows the reference error obtained when a three-parameter linear competition model is re-optimized separately at every state point.}
+  \caption{Summary of performance across all 37 liquid state points (1000-molecule systems, $220\text{--}500\text{ K}$, $-1000\text{--}20\,000\text{ bar}$, four water models: TIP4P/Ice, TIP4P/2005, SPC/E, and TIP3P). The bottom row shows the reference error obtained when a three-parameter linear competition model is re-optimized separately at every state point. The abbreviations NO, NO27, HI, and Smith are defined in Sec.~\ref{sec:methods}, and pp denotes percentage points.}
   \label{tab:37states}
   \resizebox{\linewidth}{!}{%
   \begin{tabular}{lrrrrl}
@@ -395,13 +437,16 @@ Table~\ref{tab:37states} summarizes the global averages and Fig.~\ref{fig:global
     Luzar--Chandler ($\rOO<0.35, \tOOH<30^\circ$)       & 2 & 21.38 & 47.66 & 9.20 & --- \\
     Single-variable $\rOH < 0.245\text{ nm}$            & 1 & 20.80 & 44.66 & 4.90 & 28 / 37 \\
     2-body linear (fitted at $300\text{ K}$, $1\text{ bar}$) & 3 & 19.52 & 43.15 & 3.40 & 36 / 37 \\
-    Nearest-oxygen only (no upper cutoff)               & 0 & 18.83 & 45.75 & 0.95 & 37 / 37 \\
+    Smith (nearest O and $\theta_{\mathrm{HOO}}\le30^\circ$) & 1 & 20.82 & 47.14 & 9.70 & 37 / 37 \\
+    Nearest oxygen, NO (no upper cutoff)                & 0 & 18.83 & 45.75 & 0.95 & 37 / 37 \\
     Nearest-oxygen ($\rOH < 0.26\text{ nm}$)            & 1 & 18.32 & 41.70 & 2.89 & 37 / 37 \\
-    \textbf{Nearest-oxygen ($\rOH < 0.27\text{ nm}$)}   & \textbf{1} & \textbf{18.26} & \textbf{41.93} & \textbf{1.71} & \textbf{37 / 37 ($+0.76$ to $+6.25\%$)} \\
+    Nearest oxygen with cap, NO27 ($\rOH < 0.27\text{ nm}$) & 1 & 18.26 & 41.93 & 1.71 & 37 / 37 ($+0.76$ to $+6.25$ pp) \\
     Nearest-oxygen ($\rOH < 0.28\text{ nm}$)            & 1 & 18.34 & 42.91 & 0.94 & 37 / 37 \\
+    \textbf{Henchman--Irudayam, HI (no adjustable parameter)} & \textbf{0} & \textbf{18.06} & \textbf{40.64} & \textbf{0.79} & \textbf{37 / 37 ($+0.78$ to $+7.41$ pp)} \\
+    HI with cap ($\rOH < 0.27\text{ nm}$)                & 1 & 18.01 & 40.36 & 2.10 & 37 / 37 \\
     3-var competition (fitted at $300\text{ K}$, $1\text{ bar}$) & 5 & 17.99 & 41.07 & 3.26 & 37 / 37 \\
     \midrule
-    \textit{In-domain re-optimized 2-var competition}   & \textit{3$\times$37} & \textit{18.18} & \textit{41.94} & --- & \textit{Gap to nearest-O: 0.08\%} \\
+    \textit{In-domain re-optimized 2-var competition}   & \textit{3$\times$37} & \textit{18.18} & \textit{41.94} & --- & \textit{Gap to NO27: 0.08 pp} \\
     \bottomrule
   \end{tabular}}
 \end{table*}
@@ -410,29 +455,73 @@ Table~\ref{tab:37states} summarizes the global averages and Fig.~\ref{fig:global
   \centering
   \includegraphics[width=0.95\linewidth]{figures/fig4.pdf}
   \caption{Zero-shot evaluation across all 37 liquid state points and four water models (1000 molecules, $N_{\mathrm{f}} = 3$ frames per state).
-  (a) TIP4P/Ice temperature sweep ($220\text{--}360\text{ K}$ at $1\text{ bar}$; $400\text{--}500\text{ K}$ at $500\text{ bar}$) together with the IS quench-path disagreement floor.
+  (a) TIP4P/Ice temperature sweep ($220\text{--}360\text{ K}$ at $1\text{ bar}$; $400\text{--}500\text{ K}$ at $500\text{ bar}$) together with the IS quench-path disagreement.
   (b) TIP4P/Ice pressure sweep at $300\text{ K}$ ($1\text{--}20\,000\text{ bar}$).
-  (c) Error reduction relative to Luzar--Chandler ($\errHB^{\mathrm{LC}} - \errHB$; positive values indicate lower error) plotted against density $\rho$ across all 37 state points; legend parentheses give 37-state means.
+  (c) Error reduction relative to Luzar--Chandler ($\errHB^{\mathrm{LC}} - \errHB$; positive values indicate lower error) plotted against density $\rho$ across all 37 state points; legend parentheses give 37-state means, and ``Nearest-O ($<0.27$ nm)'' denotes NO27.
   (d) Comparison across four water models (TIP4P/Ice, TIP4P/2005, SPC/E, and TIP3P) at $300\text{ K}$ ($1\text{ bar}$ and $10\,000\text{ bar}$) and $400\text{ K}$ ($500\text{ bar}$).}
   \label{fig:global37}
 \end{figure*}
 
-The nearest-oxygen criterion ($\rOH < 0.27\text{ nm}$) outperforms the Luzar--Chandler definition at all 37 state points without exception.
+The NO27 definition outperforms the Luzar--Chandler definition at all 37 state points without exception.
 The error reduction ranges from $0.76$ percentage points at $220\text{ K}$ and $1\text{ bar}$ ($0.88\%$ versus $1.64\%$) to $6.25$ percentage points at $500\text{ K}$ and $500\text{ bar}$ ($37.99\%$ versus $44.24\%$), with a 37-state mean reduction of $3.12$ percentage points ($18.26\%$ versus $21.38\%$).
 It performs equally well in stretched negative-pressure liquid water ($280\text{ K}$ and $-1000\text{ bar}$: $4.85\%$ versus $6.51\%$) and in compressed liquid water at $20\,000\text{ bar}$ ($20.69\%$ versus $23.23\%$).
-Remarkably, its 37-state mean error ($18.26\%$) lies within $0.08$ percentage points of re-optimizing a three-parameter competition model individually at every single state point ($18.18\%$).
+Its 37-state mean error ($18.26\%$) lies within $0.08$ percentage points of re-optimizing a three-parameter competition model individually at every single state point ($18.18\%$).
 
-The criterion also transfers seamlessly across water models with different molecular geometries [Fig.~\ref{fig:global37}(d)].
+The definition also transfers across water models with different molecular geometries [Fig.~\ref{fig:global37}(d)].
 Because SPC/E has a longer covalent O--H bond ($0.1000\text{ nm}$ versus $0.09572\text{ nm}$ in TIP4P/Ice), its intermolecular $\rOH$ values in the IS are shorter by about $0.006\text{ nm}$.
 Consequently, a fixed distance cutoff ($\rOH < 0.245\text{ nm}$) degrades above $\rho \approx 1.2\text{ g/cm}^3$ [Fig.~\ref{fig:global37}(c)] and performs worse than Luzar--Chandler in high-pressure SPC/E ($27.49\%$ versus $25.77\%$ at $300\text{ K}$ and $10\,000\text{ bar}$).
-Because the nearest-oxygen criterion compares $\rOH$ with $\roth$, uniform shifts caused by either hydrostatic compression or a different covalent O--H length cancel out automatically.
+Because the nearest-oxygen rule compares $\rOH$ with $\roth$, uniform shifts caused by either hydrostatic compression or a different covalent O--H length cancel out automatically.
 As a result, it achieves $22.25\%$ on high-pressure SPC/E, $21.19\%$ on TIP4P/2005 (versus $24.91\%$), and $35.46\%$ on TIP3P (versus $39.48\%$).
-In our 512-molecule cross-model benchmark, the one-parameter nearest-oxygen criterion even achieved lower zero-shot error on high-pressure SPC/E ($21.78\%$) than the 28-feature many-body decision tree trained on TIP4P/Ice at $300\text{ K}$ and $1\text{ bar}$ ($22.03\%$).
+In our 512-molecule cross-model benchmark, the one-parameter NO27 definition achieved lower zero-shot error on high-pressure SPC/E ($21.78\%$) than the 28-feature many-body decision tree trained on TIP4P/Ice at $300\text{ K}$ and $1\text{ bar}$ ($22.03\%$).
 
-Furthermore, the sole parameter of the definition is highly insensitive: varying the upper cutoff across $0.26$, $0.27$, and $0.28\text{ nm}$ changes the 37-state mean error by at most $0.08$ percentage points ($18.32\%$, $18.26\%$, and $18.34\%$; Table~\ref{tab:37states}).
+The sole parameter of NO27 is insensitive: varying the upper cutoff across $0.26$, $0.27$, and $0.28\text{ nm}$ changes the 37-state mean error by at most $0.08$ percentage points ($18.32\%$, $18.26\%$, and $18.34\%$; Table~\ref{tab:37states}).
 While the uncapped nearest-oxygen rule works well at low and moderate temperatures, adding the $0.27\text{ nm}$ cutoff reduces error at $500\text{ K}$ and $500\text{ bar}$ from $40.59\%$ to $37.99\%$ by excluding genuinely broken protons.
-Across all 37 states, the mean absolute bias $|B_{\mathrm{HB}}|$ drops from $9.20\%$ for Luzar--Chandler to $1.71\%$ for the nearest-oxygen criterion (a five-fold reduction).
+Across all 37 states, the mean absolute bias $|B_{\mathrm{HB}}|$ drops from $9.20\%$ for Luzar--Chandler to $1.71\%$ for NO27 (a five-fold reduction).
 Figures~\ref{fig:global37}(a) and~\ref{fig:global37}(b) also show that the rising absolute error at $400\text{--}500\text{ K}$ and $10\,000\text{--}20\,000\text{ bar}$ closely tracks the rising IS quench-path disagreement ($26.14\%$ at $500\text{ K}$ in TIP4P/Ice and $33.59\%$ at $400\text{ K}$ in TIP3P), reinforcing the physical separation established in Sec.~\ref{sec:part1}.
+
+\subsection{Comparison among topological definitions and robustness of the ranking}
+
+Table~\ref{tab:37states} also lists the topological definitions of Sec.~\ref{sec:methods}.
+The HI definition of Henchman and Irudayam has the lowest mean error ($18.06\%$) and the lowest mean absolute bias ($0.79\%$) among the definitions without adjustable parameters, and it has smaller errors than Luzar--Chandler at all 37 state points (by $0.78$ to $7.41$ percentage points).
+It has a smaller error than NO27 at 29 of the 37 states, and the largest difference between the two is $1.29$ percentage points.
+The advantage of HI over NO27 is largest at $400$ to $500\text{ K}$, where it reaches $1.3$ percentage points ($40.64\%$ versus $41.93\%$ for TIP3P at $400\text{ K}$ and $500\text{ bar}$), although HI has no distance cap.
+Adding the cap to HI changes the mean error by only $0.05$ percentage points and increases the mean absolute bias to $2.10\%$.
+The nearest-oxygen rule alone (NO, $18.83\%$) is also better than Luzar--Chandler at all states, so the acceptor competition accounts for most of the improvement, and the pair condition accounts for most of the remaining part.
+Adding the angle condition of Smith et al.~\cite{Smith2005} increases the error to $20.82\%$ and leaves the bias at $9.70\%$, which means that the angle condition removes bonds that exist in the IS.
+We therefore find no definition among those tested that performs better than HI on the IS reference, and the cap of $0.27\text{ nm}$ that we examined first is not needed when the pair condition is used.
+
+The ranking does not depend on the details of the IS label.
+We changed the label threshold of $\rOH^{\mathrm{IS}}$ from $0.245\text{ nm}$ to $0.235$ and $0.255\text{ nm}$, and we also used the overdamped quench instead of the standard quench to define the label of the first frame of each state.
+For NO27, the mean error against these four labels is $18.22\%$, $18.26\%$, $18.49\%$, and $18.50\%$, whereas the mean error of Luzar--Chandler is $21.29\%$, $21.38\%$, $21.66\%$, and $21.94\%$, and NO27 has the smaller error at all 37 states for every label.
+The gain is large in both groups of states when we divide the 37 states by the quench-path disagreement: NO27 reduces the mean error of Luzar--Chandler from $14.22\%$ to $11.80\%$ at the 24 states with a disagreement below $10\%$, and from $34.62\%$ to $30.20\%$ at the 13 states with a disagreement of $10\%$ or more.
+The mean relative reduction over the 37 states is $17\%$ for NO27 and $18\%$ for HI.
+Because TIP4P/Ice accounts for 26 of the 37 states, the mean error is weighted toward this model, but NO27 also has the smaller error than Luzar--Chandler at every state of the other three models.
+
+\subsection{Crystalline phases}
+
+Table~\ref{tab:crystal} lists the errors in the three crystalline phases and the distances between the network statistics of each definition and those of the IS in the 512-molecule set.
+In ice Ih, all definitions reproduce the IS bonds.
+In ice VI at $10\,000\text{ bar}$, NO27 and HI reduce the error of Luzar--Chandler from $5.27\%$ to $1.77\%$.
+In ice VII at $40\,000\text{ bar}$, however, Luzar--Chandler has the smaller error ($2.84\%$), whereas NO27 and HI have errors of $6.57\%$ and $6.52\%$, with similar numbers of false positives and false negatives (668 and 679 for NO27).
+The ring-size distribution of the topological definitions also deviates more from the IS in ice VII ($\mathrm{TV}_{\mathrm{ring}} \approx 9.7\%$) than that of Luzar--Chandler ($1.9\%$).
+We did not investigate the cause of this failure.
+The topological definitions are therefore not a universal improvement, and we restrict our conclusion to liquid water and to the lower-pressure ices.
+
+\begin{table}[tb]
+  \centering
+  \caption{Error per true HB $\errHB$ (\%) and total variation distance of the ring-size distribution from the IS, $\mathrm{TV}_{\mathrm{ring}}$ (\%), in the 512-molecule TIP4P/Ice set. LC, NO27, and HI are defined in Sec.~\ref{sec:methods}.}
+  \label{tab:crystal}
+  \begin{ruledtabular}
+  \begin{tabular}{lrrrrrr}
+    & \multicolumn{3}{c}{$\errHB$} & \multicolumn{3}{c}{$\mathrm{TV}_{\mathrm{ring}}$} \\
+    State & LC & NO27 & HI & LC & NO27 & HI \\
+    \hline
+    Ice Ih, 250 K, 1 bar        &  0.01 & 0.00 & 0.00 & 0.02 & 0.00 & 0.00 \\
+    Ice VI, 300 K, 10\,000 bar  &  5.27 & 1.77 & 1.77 & 2.96 & 0.97 & 0.97 \\
+    Ice VII, 300 K, 40\,000 bar &  2.84 & 6.57 & 6.52 & 1.88 & 9.84 & 9.67 \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table}
 
 \subsection{Fidelity of coordination and ring-size distributions}
 
@@ -451,20 +540,20 @@ Table~\ref{tab:topology} and Fig.~\ref{fig:topology} compare the molecular coord
      & Inherent structure (IS)        & 3.988 &  6.21 & 88.67 &  5.08 &  0.00 & 34.25 & 0.00 \\
      & Luzar--Chandler                & 3.907 & 12.17 & 81.84 &  4.96 &  6.95 & 32.17 & 3.66 \\
      & $\rOH < 0.245\text{ nm}$       & 3.948 &  9.98 & 83.77 &  5.74 &  4.90 & 33.47 & 1.68 \\
-     & \textbf{Nearest-O ($<0.27$ nm)}& \textbf{3.984} & \textbf{7.07} & \textbf{86.93} & \textbf{5.78} & \textbf{1.74} & \textbf{33.75} & \textbf{0.91} \\
+     & \textbf{NO27}& \textbf{3.984} & \textbf{7.07} & \textbf{86.93} & \textbf{5.78} & \textbf{1.74} & \textbf{33.75} & \textbf{0.91} \\
     \midrule
     \multirow{4}{*}{300 K, 1 bar}
      & Inherent structure (IS)        & 3.976 & 10.25 & 81.29 &  8.26 &  0.00 & 29.75 & 0.00 \\
      & Luzar--Chandler                & 3.751 & 23.34 & 64.55 &  7.50 & 17.50 & 25.89 & 7.83 \\
      & $\rOH < 0.245\text{ nm}$       & 3.868 & 18.89 & 68.54 & 10.02 & 12.75 & 27.30 & 4.59 \\
-     & \textbf{Nearest-O ($<0.27$ nm)}& \textbf{3.945} & \textbf{14.36} & \textbf{74.32} & \textbf{10.33} & \textbf{6.97} & \textbf{28.04} & \textbf{2.32} \\
+     & \textbf{NO27}& \textbf{3.945} & \textbf{14.36} & \textbf{74.32} & \textbf{10.33} & \textbf{6.97} & \textbf{28.04} & \textbf{2.32} \\
     \midrule
     \multirow{5}{*}{300 K, 10\,000 bar}
      & Inherent structure (IS)        & 4.036 & 11.05 & 74.39 & 14.10 &  0.00 & 23.10 & 0.00 \\
      & Luzar--Chandler                & 3.730 & 29.12 & 55.31 & 10.64 & 22.54 & 19.31 & 8.65 \\
      & $\rOH < 0.245\text{ nm}$       & 4.174 & 13.77 & 55.92 & 25.88 & 18.48 & 26.57 & 8.21 \\
      & 2-body linear                  & 4.122 & 14.84 & 58.87 & 22.93 & 15.53 & 25.65 & 5.90 \\
-     & \textbf{Nearest-O ($<0.27$ nm)}& \textbf{3.989} & \textbf{17.56} & \textbf{65.18} & \textbf{16.54} & \textbf{9.24} & \textbf{22.78} & \textbf{1.56} \\
+     & \textbf{NO27}& \textbf{3.989} & \textbf{17.56} & \textbf{65.18} & \textbf{16.54} & \textbf{9.24} & \textbf{22.78} & \textbf{1.56} \\
     \bottomrule
   \end{tabular}}
 \end{table*}
@@ -472,7 +561,7 @@ Table~\ref{tab:topology} and Fig.~\ref{fig:topology} compare the molecular coord
 \begin{figure*}[tb]
   \centering
   \includegraphics[width=0.95\linewidth]{figures/fig5.pdf}
-  \caption{Comparison of coordination-number distributions $P(n)$ [(a), (c)] and King shortest-path ring-size distributions $P(R)$ [(b), (d)] in TIP4P/Ice at $300\text{ K}$ for $1\text{ bar}$ (top) and $10\,000\text{ bar}$ (bottom), averaged over $N_{\mathrm{f}} = 10$ frames (512 molecules). Bars show the IS ground truth (black), Luzar--Chandler (gray), $\rOH < 0.245\text{ nm}$ (blue), the fitted two-body linear boundary (green), and the nearest-oxygen criterion with $\rOH < 0.27\text{ nm}$ (orange).}
+  \caption{Comparison of coordination-number distributions $P(n)$ [(a), (c)] and King shortest-path ring-size distributions $P(R)$ [(b), (d)] in TIP4P/Ice at $300\text{ K}$ for $1\text{ bar}$ (top) and $10\,000\text{ bar}$ (bottom), averaged over $N_{\mathrm{f}} = 10$ frames (512 molecules). Bars show the IS ground truth (black), Luzar--Chandler (gray), $\rOH < 0.245\text{ nm}$ (blue), the fitted two-body linear boundary (green), and the NO27 definition (orange).}
   \label{fig:topology}
 \end{figure*}
 
@@ -482,26 +571,34 @@ Because the Luzar--Chandler definition undercounts HBs ($\nHB = 3.730$), it infl
 Conversely, pair-independent two-body criteria ($\rOH < 0.245\text{ nm}$ and the two-body linear boundary) evaluate each directed candidate separately and therefore double-count bifurcated protons as donating to two oxygens simultaneously.
 This double-counting inflates five-coordinated defects $P_5$ to $25.88\%$ and $22.93\%$ (1.6 to 1.8 times the IS value).
 
-By assigning at most one acceptor oxygen to each proton, the nearest-oxygen criterion eliminates bifurcated double-counting by construction.
+By assigning at most one acceptor oxygen to each proton, the nearest-oxygen rule eliminates bifurcated double-counting by construction.
 At $300\text{ K}$ and $10\,000\text{ bar}$, it reproduces $P_5 = 16.54\%$ and $R_6 = 22.78\%$ closely, reduces $\mathrm{TV}_{\mathrm{coord}}$ by a factor of $2.4\text{--}4.0$ relative to Luzar--Chandler across the three tested state points, and reduces $\mathrm{TV}_{\mathrm{ring}}$ by a factor of $3.4\text{--}5.5$ (from $8.65\%$ to $1.56\%$ at $10\,000\text{ bar}$).
+The HI definition gives similar or slightly smaller distances at the same three state points: $\mathrm{TV}_{\mathrm{coord}} = 1.43\%$, $6.05\%$, and $8.85\%$ (NO27: $1.74\%$, $6.97\%$, and $9.24\%$), and $\mathrm{TV}_{\mathrm{ring}} = 0.46\%$, $1.40\%$, and $1.46\%$ (NO27: $0.91\%$, $2.32\%$, and $1.56\%$).
 
 %======================================================================
 \section{Conclusions}
 \label{sec:conclusion}
 %======================================================================
 
-Our results reshape how finite-temperature hydrogen-bond definitions in water should be evaluated and designed.
-First, the rise in classification error at high pressure and high temperature is not solely a deficiency of instantaneous criteria.
-When high density and structural disorder coincide, bifurcated protons place the system near basin ridges where even deterministic rigid-body quenches diverge, establishing an intrinsic indeterminacy in the inherent-structure reference itself.
-Second, within the condensed liquid phase, the core task of identifying hydrogen bonds is not drawing an empirical boundary in two-body distance--angle space, but resolving acceptor competition for each proton.
-The nearest-oxygen criterion expresses this physical structure directly without angle calculations or fitted slopes, yet outperforms the Luzar--Chandler definition at every tested state point across wide temperature and pressure ranges and four water models, while removing the major coordination and ring-size artifacts of both rectangular and two-body definitions.
+We used the inherent structure as an objective reference to select a hydrogen-bond definition for liquid water from among existing and modified definitions.
+Three results follow.
+First, the classification error at high pressure and high temperature does not come only from the definitions.
+When high density and structural disorder coincide, bifurcated protons lie near basin ridges, so that the inherent-structure reference itself depends on the minimization algorithm.
+Second, the information that matters most is the competition among acceptor oxygen atoms for each proton, and not a distance and angle boundary for each pair.
+Third, among the definitions that we tested, the topological definition of Henchman and Irudayam performed best.
+Its error is smaller than that of the Luzar--Chandler definition at all 37 liquid state points over wide ranges of temperature, pressure, and water model, its bias in the number of hydrogen bonds is small, and it reproduces the coordination and ring-size distributions of the inherent structure more closely.
+The definition was proposed earlier on physical grounds, and the present benchmark supplies the quantitative evidence for it.
+Neither a distance cap nor an angle condition improves it.
+Our own variant with a cap of $0.27\text{ nm}$ performs almost as well, and the pair condition of Henchman and Irudayam replaces the cap without a parameter.
 
 Several limitations define the scope of this work and point to future directions.
 First, all simulations employed classical rigid water models without intramolecular flexibility, electronic polarization, proton transfer, or nuclear quantum effects.
-Testing how covalent O--H bond fluctuations in flexible force fields, polarizable models, or \textit{ab initio} and path-integral trajectories affect the $0.27\text{ nm}$ upper cutoff remains an important next step.
+Testing how covalent O--H bond fluctuations in flexible force fields, polarizable models, or \textit{ab initio} and path-integral trajectories affect the ranking of the definitions remains an important next step.
 Second, all quenches were performed at constant volume; comparing constant-volume quenches with constant-pressure or decompressed quenches of high-pressure liquids merits separate investigation.
 Third, as noted in Sec.~\ref{sec:part1}, the IS basis is restricted to condensed phases and cannot validate gas--liquid interfaces or low-density supercritical fluids where minimization alters the local phase state.
-Nevertheless, the upper cutoff $\rOH < 0.27\text{ nm}$ ensures that the nearest-oxygen criterion remains physically well-behaved when applied to heterogeneous or interfacial systems, and its extension to dynamic quantities such as HB lifetime correlation functions will be examined in future work.
+Fourth, the topological definitions have a larger error than Luzar--Chandler in ice VII at $40\,000\text{ bar}$, so the ranking found for liquid water does not extend to every condensed phase.
+Fifth, we sampled each state at only three to ten frames, the label thresholds were not varied for HI, and the ranking at $220$ and $240\text{ K}$ may depend on the equilibration of the samples.
+Sixth, we did not examine dynamic quantities such as HB lifetime correlation functions with these definitions.
 
 \begin{acknowledgments}
 The present work was supported by JSPS KAKENHI Grant No.~24K22187, JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS) Grant No.~JPJS00420230010, and the Research Center for Computational Science in providing computational resources (Project No.~26-IMS-C031).
