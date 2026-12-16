@@ -1,0 +1,203 @@
+# Machine-Readable Scientific Claims & Provenance Specification
+# Read AGENTS.md for the Source-of-Truth Hierarchy.
+
+artifact:
+  id: "M2026I"
+  title: "Benchmarking Hydrogen-Bond Definitions in Liquid Water against Inherent Structures"
+  version: "v1.0"
+  authors:
+    - "Masakazu Matsumoto"
+  preprint_url: "https://doi.org/10.26434/chemrxiv.15014107"
+  repository_url: "https://github.com/vitroid/M2026I"
+  dependencies: []   # no sibling library repository is pinned for this paper
+
+assumptions:
+  - id: A1
+    statement: >-
+      The bonding state of the inherent structure (IS), obtained by constant-volume rigid-body
+      steepest-descent minimization from an instantaneous configuration, is the ground truth.
+      A directed candidate (donor molecule i, proton h, acceptor molecule j) is bonded when the
+      intermolecular O-H distance in the IS is shorter than 0.245 nm.
+    scope: "Condensed phases only (liquid water and crystalline ices); the IS is not defined for vapor, supercritical fluid, or interfaces."
+  - id: A2
+    statement: >-
+      Water molecules are rigid (SETTLE); there is no intramolecular flexibility, polarization,
+      proton transfer, or nuclear quantum effect.
+    scope: "TIP4P/Ice, TIP4P/2005, SPC/E, TIP3P."
+  - id: A3
+    statement: >-
+      Quenches are performed at constant volume from snapshots of NPT trajectories.
+    scope: "All states, including the high-pressure liquids."
+
+models:
+  - id: "tip4pice"
+    description: "TIP4P/Ice rigid four-site water (primary model; 26 of the 37 wide-range states)."
+    provenance: "literature"
+    caveat: "Ice VII at 20 kbar melted in the 512-molecule control; 40 kbar was used instead."
+    parameters:
+      d_OH_nm: 0.09572
+  - id: "tip4p2005"
+    description: "TIP4P/2005 rigid four-site water."
+    provenance: "literature"
+    caveat: "Used only for transferability tests."
+    parameters:
+      d_OH_nm: 0.09572
+  - id: "spce"
+    description: "SPC/E rigid three-site water with a longer O-H bond."
+    provenance: "literature"
+    caveat: "Longer O-H bond shifts intermolecular r_OH in the IS by about 0.006 nm."
+    parameters:
+      d_OH_nm: 0.1000
+  - id: "tip3p"
+    description: "TIP3P rigid three-site water."
+    provenance: "literature"
+    caveat: "Largest absolute errors of the four models."
+    parameters:
+      d_OH_nm: 0.09572
+  - id: "hb_definitions"
+    description: >-
+      LC (r_OO<0.35 nm and theta<30 deg), NO (nearest intermolecular oxygen), NO27 (NO and r_OH<0.27 nm),
+      HI (NO and r_OH is the shortest of the four O-H distances between the two molecules),
+      HI27 (HI and r_OH<0.27 nm), SM (NO and theta<=30 deg).
+    provenance: "chosen_in_regime"
+    caveat: >-
+      The 0.27 nm cap was chosen on the first valley of g_OH at 300 K, 1 bar and later compared with
+      0.26 and 0.28 nm on the same 37 states; no parameter of LC, NO, HI, or SM was tuned.
+    parameters:
+      is_label_threshold_nm: 0.245
+      cap_nm: 0.27
+
+claims:
+  - id: C1
+    title: "Parameter-free HI definition has the lowest mean error in 37 liquid states"
+    statement: >-
+      Over 37 liquid state points (220-500 K, -1000 to 20000 bar, four models) the HI definition has mean
+      error per true HB 18.06% against 21.38% for Luzar-Chandler, mean absolute bias 0.79% against 9.20%,
+      and a smaller error than LC at 37/37 states.
+    verification_test: "tests/test_claims.py::TestPaperClaims::test_C1"
+    manuscript_ref: "Table tab:37states, Sec. V.A"
+    expected_invariants:
+      - metric: "mean_err_HI2010"
+        value: 18.06
+        tolerance: 0.01
+        units: "percent"
+      - metric: "mean_err_LC"
+        value: 21.38
+        tolerance: 0.01
+        units: "percent"
+      - metric: "mean_abs_bias_HI2010"
+        value: 0.79
+        tolerance: 0.01
+        units: "percent"
+      - metric: "mean_abs_bias_LC"
+        value: 9.20
+        tolerance: 0.01
+        units: "percent"
+  - id: C2
+    title: "The capped nearest-oxygen definition (NO27) is close to HI and the cap is unnecessary under HI"
+    statement: >-
+      NO27 has mean error 18.26% and mean absolute bias 1.71% and beats LC at 37/37 states; HI has the smaller
+      error than NO27 at 29/37 states with a largest difference of 1.29 pp; adding the cap to HI changes the
+      mean error by 0.05 pp and raises the mean absolute bias to 2.10%.
+    verification_test: "tests/test_claims.py::TestPaperClaims::test_C2"
+    manuscript_ref: "Table tab:37states, Sec. V.A"
+    expected_invariants:
+      - metric: "mean_err_NO27"
+        value: 18.26
+        tolerance: 0.01
+        units: "percent"
+      - metric: "HI_better_than_NO27_states"
+        value: 29
+        tolerance: 0
+        units: "states of 37"
+  - id: C3
+    title: "Angle condition degrades the nearest-oxygen rule"
+    statement: "The Smith definition (NO and theta<=30 deg) has mean error 20.82% and mean absolute bias 9.70%."
+    verification_test: "tests/test_claims.py::TestPaperClaims::test_C3"
+    manuscript_ref: "Table tab:37states, Sec. V.A"
+    expected_invariants:
+      - metric: "mean_err_Smith2005"
+        value: 20.82
+        tolerance: 0.01
+        units: "percent"
+  - id: C4
+    title: "Quench-path disagreement of the IS label grows in compressed liquids and is absent in crystals"
+    statement: >-
+      Steepest-descent and overdamped (sd0) quenches agree on at least 99.98% of IS labels in ice VI and ice VII
+      but only 97.72% (liquid, 300 K, 1 bar), 93.22% (6 kbar), and 91.86% (10 kbar) in liquid water.
+    verification_test: "tests/test_claims.py::TestPaperClaims::test_C4"
+    manuscript_ref: "Table tab:part1, Sec. III.B"
+    expected_invariants:
+      - metric: "label_agreement_liq_300K_1bar"
+        value: 0.9772
+        tolerance: 0.0005
+        units: "fraction"
+      - metric: "label_agreement_liq_300K_10000bar"
+        value: 0.9186
+        tolerance: 0.0005
+        units: "fraction"
+  - id: C5
+    title: "Acceptor competition, not two-body information, carries the decisive information"
+    statement: >-
+      At 300 K and 1 bar (512 molecules) the two-variable competition model (r_OH, r_other_O) has error 10.54%,
+      smaller than the 12-feature two-body gradient-boosted tree (11.24%) and the two-body linear boundary (11.48%).
+    verification_test: "tests/test_claims.py::TestPaperClaims::test_C5"
+    manuscript_ref: "Table tab:hierarchy, Sec. IV"
+    expected_invariants:
+      - metric: "err_competition_linear"
+        value: 10.54
+        tolerance: 0.01
+        units: "percent"
+      - metric: "err_two_body_GBDT"
+        value: 11.24
+        tolerance: 0.01
+        units: "percent"
+  - id: C6
+    title: "Topological definitions reproduce IS network statistics better than LC in liquids"
+    statement: >-
+      At 300 K and 10000 bar, total variation distance of the ring-size distribution from the IS is 8.65% for LC
+      and 1.46% for HI (1.56% for NO27); of the coordination distribution 22.54% for LC and 8.85% for HI.
+    verification_test: "tests/test_claims.py::TestPaperClaims::test_C6"
+    manuscript_ref: "Table tab:topology, Sec. V.D"
+    expected_invariants:
+      - metric: "TVring_LC_10kbar"
+        value: 8.65
+        tolerance: 0.01
+        units: "percent"
+      - metric: "TVring_HI_10kbar"
+        value: 1.46
+        tolerance: 0.01
+        units: "percent"
+  - id: C7
+    title: "Ice VII is an exception: LC outperforms the topological definitions"
+    statement: >-
+      In ice VII (300 K, 40000 bar) LC has error 2.84% while NO27 and HI have 6.57% and 6.52%;
+      in ice VI (10000 bar) all topological definitions reduce the LC error from 5.27% to 1.77%.
+    verification_test: "tests/test_claims.py::TestPaperClaims::test_C7"
+    manuscript_ref: "Table tab:crystal, Sec. V.C"
+    expected_invariants:
+      - metric: "err_LC_ice7"
+        value: 2.84
+        tolerance: 0.01
+        units: "percent"
+      - metric: "err_HI_ice7"
+        value: 6.52
+        tolerance: 0.01
+        units: "percent"
+
+non_claims:
+  - id: NC1
+    statement: "The HI definition is not claimed to be new; it was published by Henchman and Irudayam (J. Phys. Chem. B 114, 16792, 2010)."
+    rationale: "The contribution is a per-bond benchmark against inherent-structure labels, not the definition itself."
+  - id: NC2
+    statement: "The ranking is not claimed for ice VII, vapor, supercritical fluids, interfaces, flexible, polarizable, ab initio, or quantum-nuclear water."
+    rationale: "Ice VII shows the opposite ranking; the IS reference is undefined outside condensed phases; only rigid classical models were tested."
+  - id: NC3
+    statement: "The disagreement between two quench algorithms is not a strict lower bound for the error of any definition."
+    rationale: "A third algorithm may disagree with both; the IS label depends on the minimization algorithm at bifurcated protons."
+  - id: NC4
+    statement: "No claim is made about dynamic quantities such as HB lifetime correlation functions."
+    rationale: "Only instantaneous classification and network statistics were evaluated."
+  - id: NC5
+    statement: "Statistical uncertainty of the 37-state means is not quantified by independent replicas (3 frames per state, TIP4P/Ice contributes 26 of 37 states)."
+    rationale: "Sampling is thin; 220-240 K states may not be fully equilibrated."

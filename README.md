@@ -1,11 +1,15 @@
-# M2026I — Inherent-Structure Hydrogen Bond Definition in Water
+# M2026I — Benchmarking Hydrogen-Bond Definitions in Liquid Water against Inherent Structures
 
 Repository: <https://github.com/vitroid/M2026I>
 
 Supplementary code, force-field topologies, instantaneous/quenched configurations (`.gro`), analysis tables, figures, and manuscript files for:
 
-> **固有構造に基づく水の水素結合定義：高圧における不確定性と最接近酸素基準**  
-> *(Inherent-Structure-Based Hydrogen-Bond Definition in Water: High-Pressure Indeterminacy and the Nearest-Oxygen Criterion)*
+> **Benchmarking Hydrogen-Bond Definitions in Liquid Water against Inherent Structures**  
+> Masakazu Matsumoto, ChemRxiv (2026), <https://doi.org/10.26434/chemrxiv.15014107>
+
+This repository is an **Agent-Native Research Artifact**: `claims.yaml` (machine-readable claims and non-claims), `tests/test_claims.py` (executable verification and manuscript sync), `EXPLORATION.md` (dead ends and review log), `AGENTS.md` (entry point for AI agents), `CITATION.cff`, and an open peer-review Issue template (`.github/ISSUE_TEMPLATE/peer-review.yml`).
+Verify everything with `python3 -m unittest discover -s tests -v`.
+Code and scripts are MIT-licensed; manuscripts, figures, and prose are CC BY 4.0 (see `LICENSE`).
 
 ## Repository Structure
 
@@ -73,6 +77,8 @@ python3 pilot_models/eval_cross_model.py
 
 # Part III: Wide (T, P) and 4-model 37-state test set (1000 mol)
 python3 server_prod/analyze_server_sweep.py
+python3 server_prod/analyze_topological_variants.py        # LC / NO / NO27 / HI / HI27 / Smith
+python3 pilot_basis/analyze_topological_variants_512.py    # crystals and network fidelity (512 mol)
 
 # Compile Japanese LaTeX draft
 cd paper && lualatex manuscript_ja.tex && lualatex manuscript_ja.tex
@@ -80,4 +86,7 @@ cd paper && lualatex manuscript_ja.tex && lualatex manuscript_ja.tex
 
 ## Key Result
 
-Across all 37 condensed-phase liquid state points ($T = 220\text{–}500\text{ K}$, $P = -1000\text{–}20{,}000\text{ bar}$, four water models: TIP4P/Ice, TIP4P/2005, SPC/E, TIP3P), the single-parameter **nearest-oxygen criterion**—assigning each proton to its single nearest intermolecular oxygen subject to $r_{\mathrm{OH}} < 0.27\text{ nm}$—outperforms the Luzar–Chandler definition in every state point (37/37; mean error per HB $18.26\%$ vs. $21.38\%$; mean absolute bias $1.71\%$ vs. $9.20\%$) while substantially improving coordination and ring-size distribution fidelity.
+Across 37 liquid state points (T = 220-500 K, P = -1000 to 20000 bar, four rigid water models: TIP4P/Ice, TIP4P/2005, SPC/E, TIP3P), the parameter-free topological definition of Henchman and Irudayam (each proton donates to its nearest intermolecular oxygen, provided that the O-H distance is the shortest O-H distance between the two molecules) has the lowest mean error per true hydrogen bond against inherent-structure labels (18.06% versus 21.38% for Luzar-Chandler; mean absolute bias 0.79% versus 9.20%; better than Luzar-Chandler at 37/37 states) and reproduces the coordination and ring-size distributions of the inherent structure more closely.
+A nearest-oxygen rule with a 0.27 nm cap (18.26%) performs almost as well.
+In ice VII at 40000 bar, however, Luzar-Chandler has the smaller error (2.84% versus 6.52%).
+Details and non-claims are in `claims.yaml`.

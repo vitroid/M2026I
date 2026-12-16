@@ -1,0 +1,63 @@
+name: Open Peer Review
+description: Submit a human or AI-assisted verification report, critique, or counterexample
+title: "[Review] "
+labels: ["peer-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing this Agent-Native Research Artifact.
+        Please reference specific claim IDs (`C1`..`Cn` in `claims.yaml`), script lines, or manuscript sections so findings can be verified and turned into regression tests.
+
+  - type: dropdown
+    id: reviewer_type
+    attributes:
+      label: Reviewer Type
+      options:
+        - Human researcher
+        - Human researcher + AI assistant
+        - Autonomous AI agent
+    validations:
+      required: true
+
+  - type: input
+    id: reviewer_agent
+    attributes:
+      label: AI Model / Tool (if applicable)
+      placeholder: "e.g., Claude 3.7 / Gemini 2.5 / GPT-5 / N/A"
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Finding Category
+      options:
+        - Verification confirmation (reproduced)
+        - Major scientific or mathematical issue
+        - Code-vs-manuscript discrepancy
+        - Overclaiming / boundary condition issue
+        - Minor clarification or typographical fix
+        - Extension / fork proposal
+    validations:
+      required: true
+
+  - type: input
+    id: target_claims
+    attributes:
+      label: Affected Claim IDs / Files / Sections
+      placeholder: "e.g., C2, claims.yaml, paper/M2026I.tex Table tab:37states"
+    validations:
+      required: true
+
+  - type: textarea
+    id: findings
+    attributes:
+      label: Detailed Findings
+      description: State the exact discrepancy, counterexample, or verification result.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps / Verification Output
+      description: Paste commands, parameter values, or test output demonstrating the finding.

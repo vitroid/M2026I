@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: "M2026I: Benchmarking Hydrogen-Bond Definitions in Liquid Water against Inherent Structures"
+message: "If you use this code, data, or theoretical analysis, please cite the article/preprint and this repository."
+type: software
+version: "v1.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: "Matsumoto"
+    given-names: "Masakazu"
+    email: "vitroid@gmail.com"
+    affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+repository-code: "https://github.com/vitroid/M2026I"
+url: "https://doi.org/10.26434/chemrxiv.15014107"
+# Populate `identifiers` after tagging and archiving on Software Heritage.
+abstract: >-
+  Many definitions of the hydrogen bond (HB) coexist in molecular dynamics simulations of water.
+  Taking the bonding state in the inherent structure (IS), the local potential-energy minimum
+  obtained by quenching an instantaneous configuration, as an objective reference turns any
+  finite-temperature HB definition into a classifier that is evaluated bond by bond. We benchmark
+  geometric and topological definitions and a hierarchy of machine-learning classifiers across wide
+  temperature and pressure ranges (37 liquid states, 220-500 K, -1000 to 20000 bar), four rigid
+  water models, and crystalline ice phases. Errors in hot or compressed liquid water are driven
+  largely by quench-path indeterminacy of the IS reference at bifurcated protons, and the decisive
+  information beyond the two-body ceiling is the competition among acceptor oxygen atoms for each
+  proton. The parameter-free topological definition of Henchman and Irudayam performs best in liquid
+  water, whereas the Luzar-Chandler definition has the lower error in ice VII.
+keywords:
+  - hydrogen bond
+  - water
+  - inherent structure
+  - molecular dynamics
+  - topological definition
+  - agent-native research artifact
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Matsumoto"
+      given-names: "Masakazu"
+      affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+  title: "Benchmarking Hydrogen-Bond Definitions in Liquid Water against Inherent Structures"
+  year: 2026
+  journal: "ChemRxiv (preprint)"
+  doi: "10.26434/chemrxiv.15014107"
+  url: "https://doi.org/10.26434/chemrxiv.15014107"
