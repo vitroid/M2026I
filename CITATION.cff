@@ -14,7 +14,13 @@ authors:
     affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
 repository-code: "https://github.com/vitroid/M2026I"
 url: "https://doi.org/10.26434/chemrxiv.15014107"
-# Populate `identifiers` after tagging and archiving on Software Heritage.
+identifiers:
+  - type: swh
+    value: "swh:1:rel:495fbde19ba04623dd58649f6a808af681ea2da6"
+    description: "Software Heritage permanent archive of v1.0 (release)"
+  - type: swh
+    value: "swh:1:rev:93f5e27f1ae44725064e4e3aaef2ca862b77cf4b"
+    description: "Software Heritage permanent archive of v1.0 commit"
 abstract: >-
   Many definitions of the hydrogen bond (HB) coexist in molecular dynamics simulations of water.
   Taking the bonding state in the inherent structure (IS), the local potential-energy minimum

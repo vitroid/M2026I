@@ -8,6 +8,9 @@ Supplementary code, force-field topologies, instantaneous/quenched configuration
 > Masakazu Matsumoto, ChemRxiv (2026), <https://doi.org/10.26434/chemrxiv.15014107>
 
 This repository is an **Agent-Native Research Artifact**: `claims.yaml` (machine-readable claims and non-claims), `tests/test_claims.py` (executable verification and manuscript sync), `EXPLORATION.md` (dead ends and review log), `AGENTS.md` (entry point for AI agents), `CITATION.cff`, and an open peer-review Issue template (`.github/ISSUE_TEMPLATE/peer-review.yml`).
+Permanent archive (release v1.0): [![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:495fbde19ba04623dd58649f6a808af681ea2da6/)](https://archive.softwareheritage.org/swh:1:rel:495fbde19ba04623dd58649f6a808af681ea2da6;origin=https://github.com/vitroid/M2026I;visit=swh:1:snp:486a9bdc5a924013e0bd2071b714e92e36da180d)  
+`swh:1:rel:495fbde19ba04623dd58649f6a808af681ea2da6` (commit `swh:1:rev:93f5e27f1ae44725064e4e3aaef2ca862b77cf4b`)
+
 Verify everything with `python3 -m unittest discover -s tests -v`.
 Code and scripts are MIT-licensed; manuscripts, figures, and prose are CC BY 4.0 (see `LICENSE`).
 
